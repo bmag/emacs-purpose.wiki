@@ -21,3 +21,6 @@ You can configure what purposes Purpose recognizes. See [Purpose Configuraion](h
 
 # Extensions
 Purpose is designed to be easily extended, both for the benefit of users and in the hope of enabling flexible window management for IDE-like packages. See [Extensions](https://github.com/bmag/emacs-purpose/wiki/Extensions).
+
+# Internals
+For an explanation of how Purpose works inside, see [Internals](https://github.com/bmag/emacs-purpose/wiki/Internals).
