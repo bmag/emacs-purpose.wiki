@@ -1,5 +1,9 @@
 # Purpose detection
-For Purpose to work, it needs to determine the purpose of buffers and windows.
+For Purpose to work, it needs to determine the purpose of buffers and windows. The following functions are of interest:
+- `purpose-window-purpose`: return a window's purpose
+- `purpose-buffer-purpose`: return a buffer's purpose
+- `purpose-windows-with-purpose`: return a list of windows that have a certain purpose
+- `purpose-buffers-with-purpose`: return a list of buffers that have a certain purpose
 
 ## Determining a window's purpose
 Determining a window's purpose is easy - it's always the same as the purpose of the buffer displayed in it.  
@@ -28,8 +32,14 @@ For example, if `purpose-mode-purposes` maps `'prog-mode` to purpose `'edit`, an
 5. If the buffer doesn't match any of the above, return the default purpose `'general`.
 
 # Display and window choice
-\<TODO\>
-- window dedication (purpose, buffer)
+
+## Window dedication (purpose, buffer)
+A window can be dedicated to its buffer or to its purpose. A window that is dedicated to its buffer will not be used for displaying other buffers. A window that is dedicated to its purpose can be used for displaying other buffers, but only if they have the same purpose as the window's current buffer.  
+The relevant functions are:
+- `window-dedicated-p`, `set-window-dedicated-p`: get/set the window's buffer-dedication state
+- `purpose-window-purpose-dedicated-p`, `purpose-set-window-purpose-dedicated-p`: get/set the window's purpose-dedication state
+
+\<TODO\>:
 - display functions (level 1)
 - `purpose--action-function`, `purpose-select-buffer` (level 2)
 - `purpose-switch-buffer`, `purpose-pop-buffer`, etc. (level 3)
