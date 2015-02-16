@@ -1,7 +1,7 @@
 Welcome to the emacs-purpose wiki!
 
 # Insallation and setup
-Purpose is available at MELPA, so you should install it with Emacs' package manager.
+Purpose is available at MELPA, so you should install it with Emacs' package manager.  
 To turn on Purpose manually, open Emacs and type the command `M-x purpose-mode`.  
 To turn on Purpose automatically when Emacs starts, add the following line to your init file:
 ```elisp
