@@ -57,7 +57,9 @@ If no display function in the action sequence was able to display the buffer, th
 
 #### purpose-select-buffer
 The function `purpose-select-buffer` displays a buffer by calling `display-buffer` (which calls `purpose--action-function`), and then selecting the window returned by `display-buffer` (which is the same window returned by one of the display functions).  
-`purpose-select-buffer` is the bridge between the selection functions (level 3) and `purpose--action-function`. `purpose-select-buffer` receives three arguments: BUFFER-OR-NAME, ACTION-ORDER and NORECORD. Argument ACTION-ORDER is passed to `purpose--action-function` by let-binding `purpose--alist`, and the other arguments have the same meaning as in `switch-to-buffer`. All of the selection functions work by calling `purpose-select-buffer` with the proper ACTION-ORDER argument.
+`purpose-select-buffer` is the bridge between the selection functions (level 3) and `purpose--action-function`. `purpose-select-buffer` receives three arguments: BUFFER-OR-NAME, ACTION-ORDER and NORECORD. Argument ACTION-ORDER is passed to `purpose--action-function` by let-binding `purpose--alist`, and the other arguments have the same meaning as in `switch-to-buffer`. All of the selection functions work by calling `purpose-select-buffer` with the proper ACTION-ORDER argument.  
+
+After `purpose-select-buffer` finishes, it runs the hook `purpose-select-buffer-hook`.
 
 ### Selection functions (level 3)
 Selection function are functions that the user uses in order to select a new buffer. These functions include:
