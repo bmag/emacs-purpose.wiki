@@ -1,5 +1,3 @@
-Commands for users:
-
 # Open files and switch buffers
 Key | Command | What it does
 --- | ------- | ------------
