@@ -1,3 +1,5 @@
+Commands for users:
+
 # Open files and switch buffers
 Key | Command | What it does
 --- | ------- | ------------
@@ -25,3 +27,8 @@ None | `purpose-reset-window-layout` | Reload the latest window layout that was 
 None | `purpose-save-frame-layout` | Save the current frame layout to file. The frame layout is a list of the window layouts of all live frames.
 None | `purpose-load-frame-layout` | Load a frame layout from file (closes existing frames and creates other frames according to the frame layout)
 None | `purpose-reset-frame-layout` | Reload the latest frame layout that was loaded
+
+# Purpose configuration
+Key | Command | What it does
+--- | ------- | ------------
+None | `purpose-reset-configuration` | Reset the purpose-configuration to its default configuration
