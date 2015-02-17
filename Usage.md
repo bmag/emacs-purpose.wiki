@@ -1,1 +1,34 @@
+## What is a "purpose"?
+Before you understand how to use Purpose, you need to understand what we call a "purpose":
+
+> Every window and every buffer has a purpose.  
+When we use buffers, we use them for something - we call that a "purpose". Some buffers you edit (code, text), others are a terminal (shell, python interpreter, etc.), and so on.  
+The purpose of a buffer doesn't change - it is determined by the purpose configuration. However, the purpose of a window does change - it always has its buffer's purpose.
+
+The default purpose of buffer, if it couldn't be determined by the purpose configuration, is `'general`.
+
+## Basic usage
+Purpose works as a global minor mode. Turn it on and off with `M-x purpose-mode`.  
+The main thing that Purpose does is keep your window layout the way you like it, even when you switch buffers.  
+Using Purpose has four aspects:  
+
+1. Setting your window layout  
+Open, close and resize windows however you like, so the window layout is comfortable. You can also save your window layout to a file (`M-x purpose-save-window-layuot`), or load a previously saved layout (`M-x purpose-load-window-layout`).  
+
+2. Switching buffers  
+Don't worry about it. You decide which buffer to open, Purpose opens it in the correct window. Purpose overrides the regular switching commands (`C-x b`, `C-x 4 b`, `C-x C-f`, etc.), so you don't have to learn new keybindings.  
+But how Purpose knows where to your buffer? It checks the buffer's purpose, then looks for a window with the same purpose. If it can't find one, it will use another window or create a new one.  
+
+3. Dedicated windows  
+You can dedicate a window to its current buffer (`C-c , D`), which means that Purpose will not use it to display other buffers, even if they have the same purpose.  
+You can also dedicate a window to its current purpose (`C-c , d`), which means that Purpose will use it only for buffers with the same purpose.  
+In short: the purpose of non-dedicated windows can change, the purpose of dedicated windows can't change.  
+If you want a window to retain its purpose, dedicate it with `C-c , d`.  
+By the way, `C-c , d` and `C-c , D` also undedicate dedicated windows.
+
+4. Configuration  
+Purpose comes with a default configuration. This configuration determines the purpose of each buffer. You can change this configuration. See [Purpose Configuration](https://github.com/bmag/emacs-purpose/wiki/Purpose-Configuration) for more.
+
+For a full list of keys and commands, see [Keys & Commands](https://github.com/bmag/emacs-purpose/wiki/Keys-&-Commands).
+
 \<TODO\>
