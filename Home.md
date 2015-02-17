@@ -1,5 +1,5 @@
 # Introduction
-Purpose offers a new way to manage the display of windows, and was originally inspired by [E2WM](https://github.com/kiwanami/emacs-window-manager).  
+Purpose offers a new way to manage the display of windows and buffers, and was originally inspired by [E2WM](https://github.com/kiwanami/emacs-window-manager).  
 
 ## Motivation and aim
 Once upon a time, I worked on some parts of a large project. I found myself using all kinds of buffers - python files, python interpreter, bash terminal, grep, dired, ibuffer. When I navigated the code, Emacs opened all sorts of buffers in all sorts of windows, and when I finally discovered what variable or function I needed, the window layout was messed up and I had to look for the original file I was working on.  
