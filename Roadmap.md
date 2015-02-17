@@ -1,3 +1,5 @@
+See also [milestones](https://github.com/bmag/emacs-purpose/milestones) and [releases](https://github.com/bmag/emacs-purpose/releases)
+
 ## Version 1.0
 Version 1.0 was an early version, which worked differently than how Purpose works now. It's not relevant anymore.
 
