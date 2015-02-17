@@ -40,3 +40,13 @@ Purpose is designed to be easily extended, both for the benefit of users and in 
 
 # Internals
 For an explanation of how Purpose works inside, see [Internals](https://github.com/bmag/emacs-purpose/wiki/Internals).
+
+# Contributions
+Contributions of any kind are always welcome, from the tiniest to the largest. There are several ways you can help Purpose:
+- Tell your friends.
+- Report bugs: If you find any bugs, or think Purpose doesn't behave right or as expected, please open an issue report on [GitHub](https://github.com/bmag/emacs-purpose/issues).
+- Ideas for improvement: If you have an idea that would improve Purpose, feel free to open an issue report on [GitHub](https://github.com/bmag/emacs-purpose/issues) as well, and label it as "idea".
+- Share your experience: If you find a cool use for Purpose, or discover a package that works well with it, you can spread the word. You can also send me an email and it might end up in the wiki.
+- Write code: You can fix bugs in Purpose or add improvements of your own - send me a pull request and I will consider it (can't promise, though).
+- Write extensions: You are very welcome to write extensions that use Purpose to display some special buffers, or otherwise extend Purpose's capabilities (for example, an Imenu buffer that updates automatically). If you'd like, I could add your extensions to [the extensions directory](https://github.com/bmag/emacs-purpose/tree/master/extensions).
+- Use Purpose in your packages: If you're an author of a package that uses Purpose, please let me know. It would make my day. Also, if something in Purpose prevents you from using it, write me and maybe a solution can be worked out.
