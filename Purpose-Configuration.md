@@ -1,1 +1,2 @@
-\<TODO\>
+The way the purpose configuration is stored and customized is likely to change is the near future, so this page isn't written yet.  
+In the meantime, you can read the code in [purpose-configuratio.el](https://github.com/bmag/emacs-purpose/blob/master/purpose-configuration.el) to figure out how to change the configuration. 
