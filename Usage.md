@@ -31,4 +31,14 @@ Purpose comes with a default configuration. This configuration determines the pu
 
 For a full list of keys and commands, see [Keys & Commands](https://github.com/bmag/emacs-purpose/wiki/Keys-&-Commands).
 
-\<TODO\>
+## Combining with other Emacs features and packages
+Here are several Emacs features and packages that might go well with Purpose.
+
+### winner-mode
+Winner-mode is good for undoing (and redoing) changes in the window layout, which could come in handy, and works well with Purpose. You can read about it in [EmacsWiki](http://www.emacswiki.org/emacs/WinnerMode) and [Irreal](http://irreal.org/blog/?p=1557).
+
+### windmove
+Windmove lets you use *\<shift\> + \<arrow key\>* to switch between windows, which is really convenient for selecting windows. You can read about in [Irreal](http://irreal.org/blog/?p=1562) too.
+
+### golden-ratio
+[golden-ratio](https://github.com/roman/golden-ratio.el) is a package that automatically resizes windows according to the golden-ratio, so that the selected window is always more prominent than the other windows. If you use [this extension](https://github.com/bmag/emacs-purpose/blob/master/extensions/pu-ext-golden-ratio.el) it actually works pretty well with Purpose.
