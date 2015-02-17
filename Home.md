@@ -1,4 +1,20 @@
-Welcome to the emacs-purpose wiki!
+# Introduction
+Purpose offers a new way to manage the display of windows, and was originally inspired by [E2WM](https://github.com/kiwanami/emacs-window-manager).  
+
+## Motivation and aim
+Once upon a time, I worked on some parts of a large project. I found myself using all kinds of buffers - python files, python interpreter, bash terminal, grep, dired, ibuffer. When I navigated the code, Emacs opened all sorts of buffers in all sorts of windows, and when I finally discovered what variable or function I needed, the window layout was messed up and I had to look for the original file I was working on.  
+What I was missing was a way to limit which buffers can be displayed in which window. E2WM helped me somewhat, but wasn't flexible enough. Enter Purpose.
+
+What Purpose does, is assign a purpose to each window and each buffer. This way, any window can display only a certain kinds of buffers. Also, Purpose lets the user decide which windows can be used for any purpose, and which windows should stick to one purpose.  
+What this all should mean, if Purpose is successful, is less time spent fighting Emacs over the window layout and where to display buffers, a pleasant user experience and more time for fun or important work.
+
+Purpose is not meant to be as extensive as E2WM. It has three main goals:  
+
+1. provide an easy and reliable way for the user to maintain a consistent window layout
+
+2. provide a framework for extensions that make use of the window layout
+
+3. hopefully, be a step towards IDE-like packages in the future (seriously)
 
 # Insallation and setup
 Purpose is available at MELPA, so you should install it with Emacs' package manager.  
