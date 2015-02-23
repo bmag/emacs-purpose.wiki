@@ -73,6 +73,8 @@ These are the default settings, which have a lower priority than the user settin
 
 ---
 # Getting a Buffer's Purpose
+See also [Determining a buffer's purpose](https://github.com/bmag/emacs-purpose/wiki/Internals#determining-a-buffers-purpose).
+
 When Purpose needs to get a buffer's purpose, it checks the purpose configuration. The checks are performed in this order:  
 - 1. is the buffer a dummy buffer?  
 - 2. does the buffer's name match a name in the user's name-purpose settings?  
