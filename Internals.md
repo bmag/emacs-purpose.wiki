@@ -16,20 +16,40 @@ These are the checks:
 1. Is it a dummy buffer?  
 If the buffer's name starts with "\*pu-dummy-" and ends with "\*", then its a dummy buffer. For example, a buffer named `*pu-dummy-edit*` has the purpose `'edit`
 
-2. Is the buffer's exact name matched to a purpose?  
-The variable `purpose-name-purposes` holds a mapping of names to purposes. If the buffer's name matches exactly one of the names in `purpose-name-purposes`, return the name's purpose.  
-For example, if `purpose-name-purposes` maps "\*shell\*" to purpose `'terminal`, then a buffer named `*shell*` has the purpose `'terminal`.
+2. Is the buffer's exact name matched to a purpose (user settings)?  
+The variable `purpose--user-name-purposes` holds a mapping of names to purposes. If the buffer's name matches exactly one of the names in `purpose--user-name-purposes`, return the name's purpose.  
+For example, if `purpose--user-name-purposes` maps "\*shell\*" to purpose `'terminal`, then a buffer named `*shell*` has the purpose `'terminal`.
 
-3. Does the buffer's name match a regular expression?  
-The variable `purpose-name-regexp-purposes` holds a mapping of regexps to purposes. If the buffer's name matches a regexp in `purpose-name-regexp-purposes`, return the regexp's purpose.  
-For example, if `purpose-name-regexp-purposes` maps ".py$" to purpose `'python`, then a buffer named `foo.py` has the purpose `'python`.  
+3. Does the buffer's name match a regular expression (user settings)?  
+The variable `purpose--user-regexp-purposes` holds a mapping of regexps to purposes. If the buffer's name matches a regexp in `purpose--user-regexp-purposes`, return the regexp's purpose.  
+For example, if `purpose--userregexp-purposes` maps ".py$" to purpose `'python`, then a buffer named `foo.py` has the purpose `'python`.  
 If a name matches more than one regexp, then the purpose of one of those regexps will be returned, by which one is not defined.
 
-4. Is the buffer's major mode matched to a purpose?  
-The variable `purpose-mode-purposes` holds a mapping of major modes to purposes. If the buffer's mode is one of the modes in `purpose-mode-purposes`, or is derived from one them, return that mode's purpose. If a mode matches more than one entry in `purpose-mode-purposes`, then the purpose of the most direct mode is used.  
-For example, if `purpose-mode-purposes` maps `'prog-mode` to purpose `'edit`, and maps `'python-mode` to purpose `'python`, then a buffer with major mode `'emacs-lisp-mode` has the purpose `'edit`, but a buffer with major mode `'python-mode` has the purpose `'python`.
+4. Is the buffer's major mode matched to a purpose (user settings)?  
+The variable `purpose--user-mode-purposes` holds a mapping of major modes to purposes. If the buffer's mode is one of the modes in `purpose--user-mode-purposes`, or is derived from one them, return that mode's purpose. If a mode matches more than one entry in `purpose--user-mode-purposes`, then the purpose of the most direct mode is used.  
+For example, if `purpose--user-mode-purposes` maps `'prog-mode` to purpose `'edit`, and maps `'python-mode` to purpose `'python`, then a buffer with major mode `'emacs-lisp-mode` has the purpose `'edit`, but a buffer with major mode `'python-mode` has the purpose `'python`.
 
-5. If the buffer doesn't match any of the above, return the default purpose `'general`.
+5. Is the buffer's exact name matched to a purpose (extensions settings)?  
+Like step 2, but check `purpose--extended-name-purposes` instead of `purpose--user-name-purposes`.
+
+6. Does the buffer's name match a regular expression (extensions settings)?  
+Like step 3, but check `purpose--extended-regexp-purposes` instead of `purpose--user-regexp-purposes`.
+
+7. Is the buffer's major mode matched to a purpose (extensions settings)?  
+Like step 4, but check `purpose--extended-mode-purposes` instead of `purpose--user-mode-purposes`.
+
+8. If `purpose-use-default-configuration` is non-nil, check also:
+
+  8. Is the buffer's exact name matched to a purpose (default settings)?  
+Like step 2, but check `purpose--default-name-purposes` instead of `purpose--user-name-purposes`.
+
+  9. Does the buffer's name match a regular expression (default settings)?  
+Like step 3, but check `purpose--default-regexp-purposes` instead of `purpose--user-regexp-purposes`.
+
+  10. Is the buffer's major mode matched to a purpose (default settings)?  
+Like step 4, but check `purpose--default-mode-purposes` instead of `purpose--user-mode-purposes`.
+
+11. If the buffer doesn't match any of the above, return `default-purpose` (equals `'general`, unless customized by the user).
 
 ---
 
