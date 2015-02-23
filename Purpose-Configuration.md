@@ -14,7 +14,42 @@ Compiled variables:
 - `purpose--user-regexp-purposes`: this variable is compiled according to `purposer-user-regexp-purposes` when `purpose-compile-user-configuration` is called, or when `purpose-user-regexp-purposes` is changed through the `customize` interface. This is a hash-table of regexp-purpose pairs.  
 
 ## Extensions Settings
-\<TODO\>
+The extensions settings should be used by code and packages that extend Purpose or need to define their own purpose configuration. The extensions settings have a lower priority than the user settings, and a higher priority than the default settings.
+
+Interface:  
+- `purpose-conf`: `purpose-conf` is a class (defined with `defclass`), that contains three members: mode-purposes (satisfies `purpose-mode-alist-p`), name-purposes (satisfies `purpose-name-alist-p`) and regexp-purposes (satisfies `purpose-regexp-alist-p`).  
+- `purpose-extended-configuration`: this is a plist (property-list) that contains `purpose-conf` objects. You shouldn't change it directly, but use one of the two functions given below. If you do change it directly, you should call `purpose-compile-extended-configuration` for the changes to take effect.  
+For example, the contents of `purpose-extended-configuration` may look like this:
+```elisp
+(list :python (purpose-conf 
+                :mode-purposes '((python-mode . python)
+                                (python-inferior-mode . interpreter)))
+       :popups (purpose-conf
+                :mode-purposes '((help-mode . right)
+                                 (occur-mode . bottom)
+                                 (grep-mode . bottom))))
+```
+
+- `purpose-set-extension-configuration`: use this function to add a `purpose-conf` object to `purpose-extended-configuration`. This function also calls `purpose-compile-extended-configuration`.  
+- `purpose-del-extension-configuration`: use this function to remove a `purpose-conf` object from `purpose-extended-configuration`. This function also calls `purpose-compile-extended-configuration`.  
+- `purpose-compile-extended-configuration`: compiles the extensions settings. This generats `purpose--extended-mode-purposes`, `purpose--extended-name-purposes` and `purpose--extended-regexp-purposes` according to `purpose-extended-configuration`. You don't need to call this function directly - call the two functions given above instead.
+
+
+Compiled variables:  
+- `purpose--extended-mode-purposes`: this is a hash-table of mode-purpose pairs. It contains the combined mode settings of all `purpose-conf` objects in `purpose-extended-configuration`.  
+- `purpose--extended-name-purposes`: this is a hash-table of name-purpose pairs. It contains the combined name settings of all `purpose-conf` objects in `purpose-extended-configuration`.  
+- `purpose--extended-regexp-purposes`: this is a hash-table of regexp-purpose pairs. It contains the combined regexp settings of all `purpose-conf` objects in `purpose-extended-configuration`.  
+
+#### Example:
+```elisp
+;; set configuration for some python-related extension
+(purpose-set-extension-configuration :python
+    (purpose-conf :mode-purposes '((python-mode . python)
+                                   (python-inferior-mode . interpreter))
+                  :regexp-purposes '(("^test-.*\\.py$" . test))))
+;; delete :python's configuration
+(purpose-del-extension-configuration :python)
+```
 
 ## Default Settings
 These are the default settings, which have a lower priority than the user settings and extensions settings. The default settings are hard-coded, and are not meant to be changed (though you could if you try hard). The exact default configuration is listed in the function `purpose-compile-default-configuration`.
@@ -26,4 +61,5 @@ These are the default settings, which have a lower priority than the user settin
 - `purpose-use-default-configuration`: toggles whether the default settings sould be considered when getting a buffer's purpose. When this is `nil`, the default settings are ignored. When this is non-nil, the default settings are used for cases where the user settings and the extensions settings don't produce a purpose. This is a custom variable and can be changed through the `customize` interface.
 
 ---
-- \<TODO\>: `purpose-mode-alist-p`, `purpose-mode-alist-entry-p`, etc.
+- \<TODO\>: `purpose-mode-alist-p`, `purpose-mode-alist-entry-p`, etc.  
+- \<TODO\>: `purpose-buffer-purpose` algorithm  
