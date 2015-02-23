@@ -62,6 +62,9 @@ These are the default settings, which have a lower priority than the user settin
 - `purpose-compile-default-configuration`: this function generates the contents of `purpose--default-mode-purposes`, `purpose--default-name-purposes` and `purpose--default-regexp-purposes`.  
 - `purpose-use-default-configuration`: toggles whether the default settings sould be considered when getting a buffer's purpose. When this is `nil`, the default settings are ignored. When this is non-nil, the default settings are used for cases where the user settings and the extensions settings don't produce a purpose. This is a custom variable and can be changed through the `customize` interface.
 
+## Default Purpose
+Variable `default-purpose` is the default purpose to use, when a buffer's purpose couldn't be determined by the configuration. This is a custom variable and can be changed through the `customize` interface. The default value for `default-purpose` is `'general`.
+
 ---
 # Types
 - `purpose-mode-alist-entry-p`: a predicate that checks if a given object is a cons cell whose car and cdr are both non-nil symbols. This checks that an object is a valid entry in an alist such as `purpose-user-mode-purposes`.  
@@ -76,15 +79,27 @@ These are the default settings, which have a lower priority than the user settin
 See also [Determining a buffer's purpose](https://github.com/bmag/emacs-purpose/wiki/Internals#determining-a-buffers-purpose).
 
 When Purpose needs to get a buffer's purpose, it checks the purpose configuration. The checks are performed in this order:  
-- 1. is the buffer a dummy buffer?  
-- 2. does the buffer's name match a name in the user's name-purpose settings?  
-- 3. does the buffer's name match a regexp in the user's regexp-purpose settings?  
-- 4. does the buffer's major mode match a mode in the user's mode-purpose settings?  
-- 5. does the buffer's name match a name in the extensions' name-purpose settings?  
-- 6. does the buffer's name match a regexp in the extensions' regexp-purpose settings?  
-- 7. does the buffer's major mode match a mode in the extensions' mode-purpose settings?  
 
-If `purpose-use-default-configuration` is non-nil, check also:
-- 8. does the buffer's name match a name in the default name-purpose settings?  
-- 9. does the buffer's name match a regexp in the default regexp-purpose settings?  
-- 10. does the buffer's major mode match a mode in the default mode-purpose settings?  
+1. is the buffer a dummy buffer?
+
+2. does the buffer's name match a name in the user's name-purpose settings?
+
+3. does the buffer's name match a regexp in the user's regexp-purpose settings?
+
+4. does the buffer's major mode match a mode in the user's mode-purpose settings?
+
+5. does the buffer's name match a name in the extensions' name-purpose settings?
+
+6. does the buffer's name match a regexp in the extensions' regexp-purpose settings?
+
+7. does the buffer's major mode match a mode in the extensions' mode-purpose settings?
+
+8. If `purpose-use-default-configuration` is non-nil, check also:
+
+ 9. does the buffer's name match a name in the default name-purpose settings?
+
+ 10. does the buffer's name match a regexp in the default regexp-purpose settings?
+
+ 11. does the buffer's major mode match a mode in the default mode-purpose settings?
+
+12. All of the above failed, use `default-purpose`
