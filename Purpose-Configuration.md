@@ -1,7 +1,5 @@
 The "purpose configuration" is a collection of variables that define the purpose of each buffer. The configuration is split into 3 layers: user settings, extensions settings, and default settings. Furthermore, each layer of settings is built from 3 mappings: mode-purposes, name-purposes and regexp-purposes. On top of that, each layer has 2 sets of variables: compiled and interface (non-compiled).
 
-# The Configuration
-
 ## User Settings
 The user settings are intended for use by Emacs users (duh!). These settings take precedence over extensions settings and default settings.
 
@@ -66,7 +64,7 @@ These are the default settings, which have a lower priority than the user settin
 Variable `default-purpose` is the default purpose to use, when a buffer's purpose couldn't be determined by the configuration. This is a custom variable and can be changed through the `customize` interface. The default value for `default-purpose` is `'general`.
 
 ---
-# Types
+## Types
 - `purpose-mode-alist-entry-p`: a predicate that checks if a given object is a cons cell whose car and cdr are both non-nil symbols. This checks that an object is a valid entry in an alist such as `purpose-user-mode-purposes`.  
 - `purpose-mode-alist-p`: a predicate that checks if a given object can serve as an alist mapping modes to purposes, such as `purpose-user-mode-purposes`. This works by checking that the given object is a list whose all elements satisfy `purpose-mode-alist-entry-p`.  
 - `purpose-name-alist-entry-p`: like `purpose-mode-alist-entry-p`, but the car should be a string. This checks that an object is a valid entry in an alist such as `purpose-user-name-purposes`.  
@@ -75,7 +73,7 @@ Variable `default-purpose` is the default purpose to use, when a buffer's purpos
 - `purpose-regexp-alist-p`: like `purpose-mode-alist-p`, but for mappings of regexps to purposes, such as `purpose-user-regexp-purposes`.  
 
 ---
-# Getting a Buffer's Purpose
+## Getting a Buffer's Purpose
 See also [Determining a buffer's purpose](https://github.com/bmag/emacs-purpose/wiki/Internals#determining-a-buffers-purpose).
 
 When Purpose needs to get a buffer's purpose, it checks the purpose configuration. The checks are performed in this order:  
