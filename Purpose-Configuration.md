@@ -1,5 +1,7 @@
 The "purpose configuration" is a collection of variables that define the purpose of each buffer. The configuration is split into 3 layers: user settings, extensions settings, and default settings. Furthermore, each layer of settings is built from 3 mappings: mode-purposes, name-purposes and regexp-purposes. On top of that, each layer has 2 sets of variables: compiled and interface (non-compiled).
 
+# The Configuration
+
 ## User Settings
 The user settings are intended for use by Emacs users (duh!). These settings take precedence over extensions settings and default settings.
 
@@ -61,5 +63,13 @@ These are the default settings, which have a lower priority than the user settin
 - `purpose-use-default-configuration`: toggles whether the default settings sould be considered when getting a buffer's purpose. When this is `nil`, the default settings are ignored. When this is non-nil, the default settings are used for cases where the user settings and the extensions settings don't produce a purpose. This is a custom variable and can be changed through the `customize` interface.
 
 ---
-- \<TODO\>: `purpose-mode-alist-p`, `purpose-mode-alist-entry-p`, etc.  
+# Types
+- `purpose-mode-alist-entry-p`: a predicate that checks if a given object is a cons cell whose car and cdr are both non-nil symbols. This checks that an object is a valid entry in an alist such as `purpose-user-mode-purposes`.  
+- `purpose-mode-alist-p`: a predicate that checks if a given object can serve as an alist mapping modes to purposes, such as `purpose-user-mode-purposes`. This works by checking that the given object is a list whose all elements satisfy `purpose-mode-alist-entry-p`.  
+- `purpose-name-alist-entry-p`: like `purpose-mode-alist-entry-p`, but the car should be a string. This checks that an object is a valid entry in an alist such as `purpose-user-name-purposes`.  
+- `purpose-name-alist-p`: like `purpose-mode-alist-p`, but for mappings of names to purposes, such as `purpose-user-name-purposes`.  
+- `purpose-regexp-alist-entry-p`: like `purpose-mode-alist-entry-p`, but the car should be a regexp (actually, a string). This checks that an object is a valid entry in an alist such as `purpose-user-regexp-purposes`.  
+- `purpose-regexp-alist-p`: like `purpose-mode-alist-p`, but for mappings of regexps to purposes, such as `purpose-user-regexp-purposes`.  
+
+---
 - \<TODO\>: `purpose-buffer-purpose` algorithm  
