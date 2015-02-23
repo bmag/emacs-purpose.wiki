@@ -72,4 +72,17 @@ These are the default settings, which have a lower priority than the user settin
 - `purpose-regexp-alist-p`: like `purpose-mode-alist-p`, but for mappings of regexps to purposes, such as `purpose-user-regexp-purposes`.  
 
 ---
-- \<TODO\>: `purpose-buffer-purpose` algorithm  
+# Getting a Buffer's Purpose
+When Purpose needs to get a buffer's purpose, it checks the purpose configuration. The checks are performed in this order:  
+- 1. is the buffer a dummy buffer?  
+- 2. does the buffer's name match a name in the user's name-purpose settings?  
+- 3. does the buffer's name match a regexp in the user's regexp-purpose settings?  
+- 4. does the buffer's major mode match a mode in the user's mode-purpose settings?  
+- 5. does the buffer's name match a name in the extensions' name-purpose settings?  
+- 6. does the buffer's name match a regexp in the extensions' regexp-purpose settings?  
+- 7. does the buffer's major mode match a mode in the extensions' mode-purpose settings?  
+
+If `purpose-use-default-configuration` is non-nil, check also:
+- 8. does the buffer's name match a name in the default name-purpose settings?  
+- 9. does the buffer's name match a regexp in the default regexp-purpose settings?  
+- 10. does the buffer's major mode match a mode in the default mode-purpose settings?  
