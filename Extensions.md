@@ -1,1 +1,56 @@
+An extension to Purpose is anything that uses Purpose to provide features for Emacs, or improves Purpose's functionality. An extension can be as simple as providing a purpose configuration, such as `purpose-x-magit` in [purpose-x.el](https://github.com/bmag/emacs-purpose/blob/master/purpose-x.el), or it can be more complex, such as `purpose-x-code1` (see below).
+
+Writing an extension consists of 3 parts (or less):  
+1. a purpose configuration  
+2. a window layout or a frame layout  
+3. purpose-related behavior  
+
+## Purpose Configuration
+An extension can define a purpose-configuration by creating an instance of `purpose-conf` and calling `purpose-set-extension-configuration`. For example, adding a configuration for magit:
+```elisp
+(setq magit-purpose-configuration
+  (purpose-conf "magit-single"
+		:regexp-purposes '(("^\\*magit" . magit))))
+(purpose-set-extension-configuration :magit magit-purpose-configuration)
+```
+And removing a configuration:
+```elisp
+(purpose-del-extension-configuration :magit)
+```
+
+## Window/Frame Layout
+An extension can change the window or frame layout. For changing a window layout, call `purpose-load-window-layout` or `purpose-set-window-layout`, as shown below:
+```elisp
+;; a window layout with one main window (edit), two side windows on the left (dired, buffers),
+;; and one side window on the right (ilist)
+(setq some-window-layout 
+  '(nil
+    (0 0 152 35)
+    (t
+     (0 0 29 35)
+     (:purpose dired :purpose-dedicated t :width 0.16 :height 0.5 :edges
+	       (0.0 0.0 0.19333333333333333 0.5))
+     (:purpose buffers :purpose-dedicated t :width 0.16 :height 0.4722222222222222 :edges
+	       (0.0 0.5 0.19333333333333333 0.9722222222222222)))
+    (:purpose edit :purpose-dedicated t :width 0.6 :height 0.9722222222222222 :edges
+	      (0.19333333333333333 0.0 0.8266666666666667 0.9722222222222222))
+    (:purpose ilist :purpose-dedicated t :width 0.15333333333333332 :height 0.9722222222222222 :edges
+	      (0.8266666666666667 0.0 1.0133333333333334 0.9722222222222222))))
+(purpose-set-window-layout some-window-layout)
+```
+
+To generate a window layout for use in an extension, you should:  
+1. split, delete and resize windows until the frame looks the way you want it  
+2. use `purpose-toggle-window-purpose-dedicated` to make any window you want purpose-dedicated  
+3. use `purpose-save-window-layout` to save the window layout to a file  
+
+Additional options:
+- `purpose-reset-window-layout`: Reset the window layout to the most recently used layout.
+
+- `purpose-get-extra-window-params-function`: This variable should contain a function. Use it to
+save additional window properties when callilng `purpose-save-window-layout` and `purpose-get-window-layout`.
+
+- `purpose-set-window-properties-functions`: A hook for setting additional properties when `purpose-set-window-layout` and `purpose-load-window-layout` create a window. If you have a window that requires a special buffer, you can use this hook to create the needed buffer and show it in the window. You could also do other stuff, of course.
+
+## Purpose-Related Behavior
 \<TODO\>
