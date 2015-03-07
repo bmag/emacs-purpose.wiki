@@ -41,4 +41,4 @@ Winner-mode is good for undoing (and redoing) changes in the window layout, whic
 Windmove lets you use *\<shift\> + \<arrow key\>* to switch between windows, which is really convenient for selecting windows. You can read about it in [Irreal](http://irreal.org/blog/?p=1562) too.
 
 ### golden-ratio
-[golden-ratio](https://github.com/roman/golden-ratio.el) is a package that automatically resizes windows according to the golden-ratio, so that the selected window is always more prominent than the other windows. If you use `purpose-x-golden-ratio-setup` from [purpose-x.el](https://github.com/bmag/emacs-purpose/purpuse-x.el) it actually works pretty well with Purpose.
+[golden-ratio](https://github.com/roman/golden-ratio.el) is a package that automatically resizes windows according to the golden-ratio, so that the selected window is always more prominent than the other windows. If you use `purpose-x-golden-ratio-setup` from [purpose-x.el](https://github.com/bmag/emacs-purpose/purpose-x.el) it actually works pretty well with Purpose.
