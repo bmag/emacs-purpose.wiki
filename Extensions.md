@@ -52,5 +52,8 @@ save additional window properties when callilng `purpose-save-window-layout` and
 
 - `purpose-set-window-properties-functions`: A hook for setting additional properties when `purpose-set-window-layout` and `purpose-load-window-layout` create a window. If you have a window that requires a special buffer, you can use this hook to create the needed buffer and show it in the window. You could also do other stuff, of course.
 
+### Frame Layout
+A frame layout is a list of window layouts. Frame layouts can be saved and loaded the same as window layouts. `purpose-load-frame-layout` is parallel to `purpose-load-window-layout`, `purpose-reset-frame-layout` is parallel to `purpose-reset-window-layout`, etc.
+
 ## Purpose-Related Behavior
 \<TODO\>
