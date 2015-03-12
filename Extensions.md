@@ -68,4 +68,23 @@ Purpose has several hooks, functions and options that can be used to modify its 
  - `error`: signal an error
  - `nil`: fallback to `display-buffer`'s original (Purpose-less) behavior
 
+- `purpose-action-sequences`: this variable controls which display functions Purpose tries for each "action order". You probably shouldn't change this variable, but you can. If you do change it, you must ensure that it contains at least the following action orders:
+ - `switch-to-buffer`: sequence used by `purpose-switch-buffer`
+ - `force-same-window`: sequence used by `purpose-switch-buffer` when called with argument non-nil `force-same-window`
+ - `prefer-same-window`: sequence used by `purpose-pop-buffer-same-window`
+ - `prefer-other-window`: sequence used by `purpose-switch-buffer-other-window`
+ - `prefer-other-frame`: sequence used by `purpose-switch-buffer-other-frame`
+
+- `purpose-default-action-sequence`: this variable controls the default action order used by `purpose-select-buffer` and `purpose--action-function` when no action order is specified.  This variable may be renamed to `purpose-default-action-order` in the future.
+
+- `purpose-special-action-sequences`: \<TODO\>
+
+- `purpose-display-at-top-height`: \<TODO\>
+
+- `purpose-display-at-bottom-height`: \<TODO\>
+
+- `purpose-display-at-left-width`: \<TODO\>
+
+- `purpose-display-at-right-width`: \<TODO\>
+
 - \<TODO\>
