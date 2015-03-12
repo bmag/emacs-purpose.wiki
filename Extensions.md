@@ -58,7 +58,7 @@ A frame layout is a list of window layouts. Frame layouts can be saved and loade
 ## Purpose-Related Behavior
 Purpose has several hooks, functions and options that can be used to modify its behvior.
 
-- `purpose-display-buffer-hook`: this hook is called every time a buffer is displayed in a window. Each function in `purpose-display-buffer-hook` is called with one argument - the window used for display. Note that the window may not be the selected window.  Internally, this hook is ran by `purpose--action-function`.  This hook will be renamed to `purpose-display-buffer-functions` in the near future.
+- `purpose-display-buffer-functions`: this hook is called every time a buffer is displayed in a window. Each function in `purpose-display-buffer-functions` is called with one argument - the window used for display. Note that the window may not be the selected window.  Internally, this hook is ran by `purpose--action-function`.
 
 - `purpose-select-buffer-hook`: this hook is called every time Purpose displays and selects a buffer. This hook runs after functions like `switch-to-buffer`, but not after `display-buffer`.  Internally, this hook is ran by `purpose-select-buffer`.
 
