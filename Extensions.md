@@ -56,4 +56,16 @@ save additional window properties when callilng `purpose-save-window-layout` and
 A frame layout is a list of window layouts. Frame layouts can be saved and loaded the same as window layouts. `purpose-load-frame-layout` is parallel to `purpose-load-window-layout`, `purpose-reset-frame-layout` is parallel to `purpose-reset-window-layout`, etc.
 
 ## Purpose-Related Behavior
-\<TODO\>
+Purpose has several hooks, functions and options that can be used to modify its behvior.
+
+- `purpose-display-buffer-hook`: this hook is called every time a buffer is displayed in a window. Each function in `purpose-display-buffer-hook` is called with one argument - the window used for display. Note that the window may not be the selected window.  Internally, this hook is ran by `purpose--action-function`.  This hook will be renamed to `purpose-display-buffer-functions` in the near future.
+
+- `purpose-select-buffer-hook`: this hook is called every time Purpose displays and selects a buffer. This hook runs after functions like `switch-to-buffer`, but not after `display-buffer`.  Internally, this hook is ran by `purpose-select-buffer`.
+
+- `purpose-display-fallback`: this variable decides what Purpose does when it didn't manage to display a buffer. Possible choices are:
+ - `pop-up-window`: create a new window in current frame
+ - `pop-up-frame`: create a new frame
+ - `error`: signal an error
+ - `nil`: fallback to `display-buffer`'s original (Purpose-less) behavior
+
+- \<TODO\>
