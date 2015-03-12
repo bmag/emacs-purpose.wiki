@@ -58,6 +58,8 @@ A frame layout is a list of window layouts. Frame layouts can be saved and loade
 ## Purpose-Related Behavior
 Purpose has several hooks, functions and options that can be used to modify its behvior.
 
+- `purpose-select-buffer`: this is the general function for switching to a buffer in a Purpose-aware manner. If you define user commands similar to `switch-to-buffer`, you might want to use it.
+
 - `purpose-display-buffer-functions`: this hook is called every time a buffer is displayed in a window. Each function in `purpose-display-buffer-functions` is called with one argument - the window used for display. Note that the window may not be the selected window.  Internally, this hook is ran by `purpose--action-function`.
 
 - `purpose-select-buffer-hook`: this hook is called every time Purpose displays and selects a buffer. This hook runs after functions like `switch-to-buffer`, but not after `display-buffer`.  Internally, this hook is ran by `purpose-select-buffer`.
@@ -75,16 +77,16 @@ Purpose has several hooks, functions and options that can be used to modify its 
  - `prefer-other-window`: sequence used by `purpose-switch-buffer-other-window`
  - `prefer-other-frame`: sequence used by `purpose-switch-buffer-other-frame`
 
-- `purpose-default-action-sequence`: this variable controls the default action order used by `purpose-select-buffer` and `purpose--action-function` when no action order is specified.  This variable may be renamed to `purpose-default-action-order` in the future.
+- `purpose-default-action-order`: this variable controls the default action order used by `purpose-select-buffer` and `purpose--action-function` when no action order is specified.
 
-- `purpose-special-action-sequences`: \<TODO\>
+- `purpose-special-action-sequences`: this variable lets you control how Purpose displays certain buffers. This is a list of specifications. Each specification is a list that looks like this: `(purpose-or-predicate display-function-1 display-function-2 ... display-function-N)`.  `purpose-or-predicate` is either a purpose, or a function that takes 3 arguments - `purpose`, `buffer` and `alist`.  The rest of the specification is an action sequence to use. In this case, the action sequence is `(display-function-1 display-function-2 ... display-function-N)`.  When Purpose needs to display a buffer that matches `purpose-or-predicate`, it will try to display it with `display-function-1`, `display-function-2`, etc. until one of the display functions succeeds. If the buffer couldn't be displayed, Purpose will try the regular action sequence indicated by `purpose-default-action-sequences` and `purpose-default-action-order`.
 
-- `purpose-display-at-top-height`: \<TODO\>
+- display functions: Purpose provides a number of display functions. These are the `purpose-display-*` functions, which have names like `purpose-display-reuse-purpose-window` and `purpose-display-maybe-pop-up-window`.  You can use these functions to build action sequences that suit your needs, and you can also use them in `purpose-special-action-sequences`.
 
-- `purpose-display-at-bottom-height`: \<TODO\>
+- `purpose-change-buffer`: this function is used by `purpose-display-*` functions to perform the actual display of a buffer in a window. If you define a display function, it should use `purpose-change-buffer`. In the time of writing, `purpose-change-buffer` just calls `window--display-buffer`, but it may change in the futurue.
 
-- `purpose-display-at-left-width`: \<TODO\>
+- `purpose-get-*-window`: these are functions for getting the window at top/bottom/left/right, which could come in handy for some extensions. Note that these functions are a bit naive - if `purpose-display-at-bottom` opens a window, then `purpose-display-at-right` opens a window, `purpose-get-bottom-window` will not find the bottom window because it doesn't consume all of the frame's width (the right window isn't above the bottom window).
 
-- `purpose-display-at-right-width`: \<TODO\>
+- `without-purpose`, `without-purpose-command`: use these macros if you want to define some code or a command that needs to deactivate Purpose temporarily.
 
-- \<TODO\>
+You can find some more functions by browsing the source code (mainly in `purpose-core.el` and `purpose-switch.el`).
