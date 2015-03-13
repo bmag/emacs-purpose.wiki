@@ -132,3 +132,5 @@ If no 'terminal buffer exists, create a `shell' buffer and open it."
 ;; open/close terminal with <f5>
 (define-key purpose-mode-map (kbd "<f5>") #'my-open-or-delete-terminal)
 ```
+It looks like this:
+![](https://github.com/bmag/emacs-purpose/blob/master/images/terminal-at-bottom.png)
