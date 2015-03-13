@@ -90,3 +90,45 @@ Purpose has several hooks, functions and options that can be used to modify its 
 - `without-purpose`, `without-purpose-command`: use these macros if you want to define some code or a command that needs to deactivate Purpose temporarily.
 
 You can find some more functions by browsing the source code (mainly in `purpose-core.el` and `purpose-switch.el`).
+
+### Example
+For example, here is a small extensions that does 2 things:
+- makes Purpose display all terminal-like buffers in a window at the bottom of the frame
+- opens/closes the terminal when the user hits `<f5>`
+
+Note that by default all modes that derive from `comint-mode` have the `'terminal` purpose.
+```elisp
+(defun my-delete-terminal-windows ()
+  "Delete all windows with purpose 'terminal."
+  (interactive)
+  (mapc #'delete-window (purpose-windows-with-purpose 'terminal)))
+
+(defun my-open-or-delete-terminal ()
+  "Toggle window with purpose 'terminal.
+Delete 'terminal window if it exists, open it if it doesn't.
+If no 'terminal buffer exists, create a `shell' buffer and open it."
+  (interactive)
+  (if (purpose-windows-with-purpose 'terminal)
+      ;; delete window
+      (my-delete-terminal-windows)
+    (if (purpose-buffers-with-purpose 'terminal)
+	;; display existing buffer
+	(purpose-switch-buffer-with-purpose-other-window 'terminal)
+      ;; create and display `shell' buffer
+      (call-interactively #'shell))))
+
+(defun my-auto-dedicate-terminal (window)
+  "Dedicate WINDOW's purpose if it is a 'terminal window."
+  (when (eql (purpose-window-purpose window) 'terminal)
+		(purpose-set-window-purpose-dedicated-p window t)))
+
+;; make purpose display 'terminal windows at bottom
+(add-to-list 'purpose-special-action-sequences
+	     '(terminal purpose-display-reuse-window-buffer
+			purpose-display-reuse-window-purpose
+			purpose-display-at-bottom))
+;; auto-dedicate 'terminal windows
+(add-hook 'purpose-display-buffer-functions #'my-auto-dedicate-terminal)
+;; open/close terminal with <f5>
+(define-key purpose-mode-map (kbd "<f5>") #'my-open-or-delete-terminal)
+```
