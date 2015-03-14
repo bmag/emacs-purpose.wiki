@@ -1,0 +1,1 @@
+Since the Wiki is not updated automagically, it may have some inaccuracies or missing information. When in doubt, consult the source code.
