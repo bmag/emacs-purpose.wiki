@@ -1,5 +1,5 @@
-- The original "Extensions" page was renamed to "Writing Extensions"
-- You may also want to look at [Writing Extensions](https://github.com/bmag/emacs-purpose/wiki/Writing-Extensions)
+- *The original "Extensions" page was renamed to "Writing Extensions"*
+- *You may also want to look at [Writing Extensions](https://github.com/bmag/emacs-purpose/wiki/Writing-Extensions)*
 
 Purpose is bundled with several extensions, which are contained in the `purpose-x.el` file.
 In order to use them, you need to add this line to your init file:
