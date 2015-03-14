@@ -21,3 +21,16 @@ Set it up with `M-x purpose-x-code1-setup`:
 
 To close Code1, use `M-x purpose-x-code1-unset` - this cleans everything relevant, but doesn't change the layout.
 
+## Magit
+Magit extension provides Purpose configurations for [Magit](https://github.com/magit/magit):
+- `M-x purpose-x-magit-single-on`: All Magit buffers have the same purpose - `'magit`
+- `M-x purpose-x-magit-multi-on`: Each Magit major mode has its own purpose - `'magit-status`, `'magit-diff` and so on
+- `M-x purpose-x-magit-off`: Remove Magit configuration
+
+The Magit configurations are pretty straight-forward. Suggestions for improvement are welcome.
+
+## Golden Ratio
+Golden Ratio adds some hooks that make [golden-ratio.el](https://github.com/roman/golden-ratio.el) work with Purpose. Activate with `M-x purpose-x-golden-ratio-setup`, deactivate with `M-x purpose-x-golden-ratio-unset`.
+
+## Popup Switcher
+Command `M-x purpose-x-psw-switch-buffer-with-purpose` uses [popup-switcher](https://github.com/kostafey/popup-switcher) interface to switch to a buffer with the same purpose as the current buffer.
