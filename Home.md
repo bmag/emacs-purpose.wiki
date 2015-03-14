@@ -36,7 +36,7 @@ Purpose makes Emacs aware of purposes when deciding where to display a buffer, a
 You can configure what purposes Purpose recognizes. See [Purpose Configuraion](https://github.com/bmag/emacs-purpose/wiki/Purpose-Configuration).
 
 # Extensions
-Purpose is designed to be easily extended, both for the benefit of users and in the hope of enabling flexible window management for IDE-like packages. See [Extensions](https://github.com/bmag/emacs-purpose/wiki/Extensions).
+Purpose is designed to be easily extended, both for the benefit of users and in the hope of enabling flexible window management for IDE-like packages. See [Extensions](https://github.com/bmag/emacs-purpose/wiki/Extensions) and [Writing Extensions](https://github.com/bmag/emacs-purpose/wiki/Writing-Extensions).
 
 # Internals
 For an explanation of how Purpose works inside, see [Internals](https://github.com/bmag/emacs-purpose/wiki/Internals).
