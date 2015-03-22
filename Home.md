@@ -33,7 +33,7 @@ If you prefer to download Purpose straight from GitHub, add this to your init fi
 Purpose makes Emacs aware of purposes when deciding where to display a buffer, and provides a handful of useful commands. See [Usage](https://github.com/bmag/emacs-purpose/wiki/Usage) and [Keys & Commands](https://github.com/bmag/emacs-purpose/wiki/Keys-&-Commands).
 
 # Configuration
-You can configure what purposes Purpose recognizes. See [Purpose Configuraion](https://github.com/bmag/emacs-purpose/wiki/Purpose-Configuration).
+You can configure what purposes Purpose recognizes. See [Purpose Configuration](https://github.com/bmag/emacs-purpose/wiki/Purpose-Configuration).
 
 # Extensions
 Purpose is designed to be easily extended, both for the benefit of users and in the hope of enabling flexible window management for IDE-like packages. See [Extensions](https://github.com/bmag/emacs-purpose/wiki/Extensions) and [Writing Extensions](https://github.com/bmag/emacs-purpose/wiki/Writing-Extensions).
