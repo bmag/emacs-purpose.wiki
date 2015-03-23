@@ -26,7 +26,7 @@ To turn on Purpose automatically when Emacs starts, add the following line to yo
 If you prefer to download Purpose straight from GitHub, add this to your init file (before calling `purpose-mode`):
 ```elisp
 (add-to-list `load-path "/path/to/purpose")
-(require 'purpose)
+(require 'window-purpose)
 ```
 
 # Usage
