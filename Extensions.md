@@ -4,7 +4,7 @@
 Purpose is bundled with several extensions, which are contained in the `purpose-x.el` file.
 In order to use them, you need to add this line to your init file:
 ```elisp
-(require 'purpose-x)
+(require 'window-purpose-x)
 ```
 Below is a list of those extensions. Note that some of these extensions have a prototype quality, and are there mostly do demonstrate what you can do with Purpose.
 
