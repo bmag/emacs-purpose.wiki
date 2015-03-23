@@ -1,6 +1,6 @@
 - *Note: The page [Extensions](https://github.com/bmag/emacs-purpose/wiki/Extensions) contains information about existing extensions*
 
-An extension to Purpose is anything that uses Purpose to provide features for Emacs, or improves Purpose's functionality. An extension can be as simple as providing a purpose configuration, such as `purpose-x-magit` in [purpose-x.el](https://github.com/bmag/emacs-purpose/blob/master/purpose-x.el), or it can be more complex, such as `purpose-x-code1`.
+An extension to Purpose is anything that uses Purpose to provide features for Emacs, or improves Purpose's functionality. An extension can be as simple as providing a purpose configuration, such as `purpose-x-magit` in [window-purpose-x.el](https://github.com/bmag/emacs-purpose/blob/master/window-purpose-x.el), or it can be more complex, such as `purpose-x-code1`.
 
 Writing an extension consists of 3 parts (or less):  
 1. a purpose configuration  
