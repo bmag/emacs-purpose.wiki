@@ -1,3 +1,21 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+**Table of Contents**
+
+- [Purpose detection](#purpose-detection)
+    - [Determining a window's purpose](#determining-a-windows-purpose)
+    - [Determining a buffer's purpose](#determining-a-buffers-purpose)
+- [Display and window choice](#display-and-window-choice)
+    - [Window dedication](#window-dedication)
+    - [Display and selection functions](#display-and-selection-functions)
+        - [Display functions (level 1)](#display-functions-level-1)
+        - [purpose--action-function and purpose-select-buffer (level 2)](#purpose--action-function-and-purpose-select-buffer-level-2)
+            - [purpose--action-function](#purpose--action-function)
+            - [purpose-select-buffer](#purpose-select-buffer)
+        - [Selection functions (level 3)](#selection-functions-level-3)
+- [Overrides and advices](#overrides-and-advices)
+
+<!-- markdown-toc end -->
+
 # Purpose detection
 For Purpose to work, it needs to determine the purpose of buffers and windows. The following functions are of interest:
 - `purpose-window-purpose`: return a window's purpose
