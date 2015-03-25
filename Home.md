@@ -1,3 +1,16 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+**Table of Contents**
+
+- [Introduction](#introduction)
+    - [Motivation and aim](#motivation-and-aim)
+- [Insallation and setup](#insallation-and-setup)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Extensions](#extensions)
+- [Internals](#internals)
+- [Contributions](#contributions)
+
+<!-- markdown-toc end -->
 # Introduction
 Purpose offers a new way to manage the display of windows and buffers, and was originally inspired by [E2WM](https://github.com/kiwanami/emacs-window-manager).  
 
