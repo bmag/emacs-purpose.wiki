@@ -1,3 +1,12 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+**Table of Contents**
+
+- [Changing window layout](#changing-window-layout)
+- [Saving and loading window layouts](#saving-and-loading-window-layouts)
+- [Resetting window layout](#resetting-window-layout)
+
+<!-- markdown-toc end -->
+
 Purpose lets you save and load the window layout of frames in a simple way.
 
 ### Changing window layout
