@@ -1,6 +1,9 @@
 Some packages need special attention when working with Purpose. This
 page lists issues and solutions for making Purpose and those packages
-work well together.
+work well together.  
+If you discover a package that doesn't work well with Purpose, you
+are encouraged to report it. If you also manage to solve the issue,
+you are encouraged to submit the solution as well.
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
 **Table of Contents**
@@ -16,7 +19,7 @@ work well together.
 - **status: Basic Helm usage works OK with Purpose. No user config
   needed. Improvement is desirable.**
 
-Helm uses a popup window for showing candidates. To avoid interfering
+[Helm](https://github.com/emacs-helm/helm) uses a popup window for showing candidates. To avoid interfering
 with how Helm opens that window, Purpose ignores buffers whose names
 start with "\\*helm" or "\\*Helm". This works well for the basic popup
 window. However, opening a help buffer while inside a helm session seems
@@ -28,7 +31,7 @@ happen in the future.
 
 - **status: Purpose and Hydra work well together. No user config needed.**
 
-Hydra uses a special \*LV\* window for showing available keys, when a
+[Hydra](https://github.com/abo-abo/hydra) uses a special \*LV\* window for showing available keys, when a
 Hydra has been invoked. To avoid window-managing conflicts between Hydra
 and Purpose, Purpose doesn't try to control the display of the \*LV\*
 buffer. This fix works well and is activated automatically by Purpose.
@@ -38,7 +41,7 @@ buffer. This fix works well and is activated automatically by Purpose.
 - **status: Purpose and Magit work well together. Minor user config
   needed.**
 
-Purpose includes an extension that gives purposes to Magit buffers, thus
+Purpose includes an extension that gives purposes to [Magit](https://github.com/magit/magit) buffers, thus
 allowing Purpose and Magit to work together well. To activate the
 extension, you can either:
 ```elisp
