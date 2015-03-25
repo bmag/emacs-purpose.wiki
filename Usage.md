@@ -1,3 +1,15 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+**Table of Contents**
+
+- [What is a "purpose"?](#what-is-a-purpose)
+- [Basic usage](#basic-usage)
+- [Combining with other Emacs features and packages](#combining-with-other-emacs-features-and-packages)
+    - [winner-mode](#winner-mode)
+    - [windmove](#windmove)
+    - [golden-ratio](#golden-ratio)
+
+<!-- markdown-toc end -->
+
 ## What is a "purpose"?
 Before you understand how to use Purpose, you need to understand what we call a "purpose":
 
