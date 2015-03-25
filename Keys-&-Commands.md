@@ -1,3 +1,13 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+**Table of Contents**
+
+- [Open files and switch buffers](#open-files-and-switch-buffers)
+- [Window dedication](#window-dedication)
+- [Window and frame layout](#window-and-frame-layout)
+- [Purpose configuration](#purpose-configuration)
+
+<!-- markdown-toc end -->
+
 # Open files and switch buffers
 Key | Command | What it does
 --- | ------- | ------------
