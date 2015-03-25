@@ -1,7 +1,20 @@
+
 - *The original "Extensions" page was renamed to "Writing Extensions"*
 - *You may also want to look at [Writing Extensions](https://github.com/bmag/emacs-purpose/wiki/Writing-Extensions)*
 
-Purpose is bundled with several extensions, which are contained in the `purpose-x.el` file.
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+**Table of Contents**
+
+- [window-purpose-x](#window-purpose-x)
+    - [Code1](#code1)
+    - [Magit](#magit)
+    - [Golden Ratio](#golden-ratio)
+    - [Popup Switcher](#popup-switcher)
+
+<!-- markdown-toc end -->
+
+# window-purpose-x
+Purpose is bundled with several extensions, which are contained in the `window-purpose-x.el` file.
 In order to use them, you need to add this line to your init file:
 ```elisp
 (require 'window-purpose-x)
