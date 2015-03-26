@@ -12,6 +12,8 @@ you are encouraged to submit the solution as well.
 - [Hydra](#hydra)
 - [Magit](#magit)
 - [Neotree](#neotree)
+- [Popwin](#popwin)
+- [guide-key](#guide-key)
 
 <!-- markdown-toc end -->
 
@@ -61,3 +63,16 @@ For more, see [Extensions](https://github.com/bmag/emacs-purpose/wiki/Extensions
 - **status: Purpose and Neotree work well together. No user config needed.**
 
 Purpose overrides [Neotree](https://github.com/jaypei/emacs-neotree)'s `neo-global--create-tree` with an advice, adds a configuration for Neotree and defines an entry for Neotree in `purpose-special-action-sequences`. Also, Purpose sometime overrides how a file is opened from the Neotree window. If the user opens a file with `RET`, then Purpose is used. Otherwise, if the user opens with `|`, `-` or `<prefix argument> RET`, original Neotree behavior is used. This fix works well and is activated automatically by Purpose.
+
+# Popwin
+
+- **status: Pending approval of [pull request](https://github.com/m2ym/popwin-el/pull/121)**
+
+[Popwin](https://github.com/m2ym/popwin-el) replicates the window layout when it creates the popup window, but doesn't restore the purpose-dedication state of the windows. Also, Purpose advises `popwin:replicate-window-config` so Purpose is inactive while the function runs.  
+Until the PR is merged into Popwin, you can use [this fork](https://github.com/bmag/popwin-el) which works well with Purpose.
+
+# guide-key
+
+- **status: Pending approval of [pull request](https://github.com/m2ym/popwin-el/pull/121) (see [Popwin](#popwin))**
+
+[guide-key](https://github.com/kai2nenobu/guide-key) uses Popwin. Once Popwin works well with Purpose (see [Popwin](#popwin)), guide-key will work well too.
