@@ -11,6 +11,7 @@ you are encouraged to submit the solution as well.
 - [Helm](#helm)
 - [Hydra](#hydra)
 - [Magit](#magit)
+- [Neotree](#neotree)
 
 <!-- markdown-toc end -->
 
@@ -54,3 +55,9 @@ Or:
 (purpose-x-magit-multi-on)
 ```
 For more, see [Extensions](https://github.com/bmag/emacs-purpose/wiki/Extensions#magit)
+
+# Neotree
+
+- **status: Purpose and Neotree work well together. No user config needed.**
+
+Purpose overrides [Neotree](https://github.com/jaypei/emacs-neotree)'s `neo-global--create-tree` with an advice, adds a configuration for Neotree and defines an entry for Neotree in `purpose-special-action-sequences`. Also, Purpose sometime overrides how a file is opened from the Neotree window. If the user opens a file with `RET`, then Purpose is used. Otherwise, if the user opens with `|`, `-` or `<prefix argument> RET`, original Neotree behavior is used. This fix works well and is activated automatically by Purpose.
