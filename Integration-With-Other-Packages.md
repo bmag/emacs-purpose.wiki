@@ -77,7 +77,7 @@ Until the PR is merged into Popwin, you can use [this fork](https://github.com/b
 Second, both Purpose and Popwin change how `display-buffer` works. Purpose does it by setting the variable `display-buffer-overriding-action`, while Popwin sets `display-buffer-alist`. The result is that Popwin is not called for any buffer that is handled by Purpose. In this case, Popwin will only work for buffers that match `purpose-action-function-ignore-buffer-names` and for buffers that Purpose isn't able to display.  
 If you want to use Purpose and still get a popup behavior for certain buffers, you have two options:  
 - 1. add entries to `purpose-action-function-ignore-buffer-names` for the buffers that you want to popup.  
-- 2. use extension `purpose-x-popwin-setup` instead of Popwin, which gives buffers a popup behavior without using Popwin itself.
+- 2. use extension [`purpose-x-popwin-setup`](https://github.com/bmag/emacs-purpose/wiki/Extensions#popup-buffers-popwin-emulation) instead of Popwin, which gives buffers a popup behavior without using Popwin itself.
 
 # guide-key
 
