@@ -67,12 +67,20 @@ Purpose overrides [Neotree](https://github.com/jaypei/emacs-neotree)'s `neo-glob
 # Popwin
 
 - **status: Pending approval of [pull request](https://github.com/m2ym/popwin-el/pull/121)**
+- **status: partially working with Purpose**
 
-[Popwin](https://github.com/m2ym/popwin-el) replicates the window layout when it creates the popup window, but doesn't restore the purpose-dedication state of the windows. Also, Purpose advises `popwin:replicate-window-config` so Purpose is inactive while the function runs.  
+Using Purpose and [Popwin](https://github.com/m2ym/popwin-el) together is a bit problematic, and has two aspects.
+
+First, Popwin replicates the window layout when it creates the popup window, but doesn't restore the purpose-dedication state of the windows. Also, Purpose advises `popwin:replicate-window-config` so Purpose is inactive while the function runs.  
 Until the PR is merged into Popwin, you can use [this fork](https://github.com/bmag/popwin-el) which works well with Purpose.
+
+Second, both Purpose and Popwin change how `display-buffer` works. Purpose does it by setting the variable `display-buffer-overriding-action`, while Popwin sets `display-buffer-alist`. The result is that Popwin is not called for any buffer that is handled by Purpose. In this case, Popwin will only work for buffers that match `purpose-action-function-ignore-buffer-names` and for buffers that Purpose isn't able to display.  
+If you want to use Purpose and still get a popup behavior for certain buffers, you have two options:  
+- 1. add entries to `purpose-action-function-ignore-buffer-names` for the buffers that you want to popup.  
+- 2. use extension `purpose-x-popwin-setup` instead of Popwin, which gives buffers a popup behavior without using Popwin itself.
 
 # guide-key
 
 - **status: Pending approval of [pull request](https://github.com/m2ym/popwin-el/pull/121) (see [Popwin](#popwin))**
 
-[guide-key](https://github.com/kai2nenobu/guide-key) uses Popwin. Once Popwin works well with Purpose (see [Popwin](#popwin)), guide-key will work well too.
+[guide-key](https://github.com/kai2nenobu/guide-key) works well with Purpose, except for one issue. When guide-key's window is created, it removes the purpose-dedicated state of all windows except for the currently selected one. The reason for this is that guide-key uses the function `popwin:popup-buffer` from Popwin. Once this issue if fixed (see [Popwin](#popwin)), guide-key and Purpose will work together without any problems.
