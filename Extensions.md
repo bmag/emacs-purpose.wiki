@@ -10,6 +10,11 @@
     - [Magit](#magit)
     - [Golden Ratio](#golden-ratio)
     - [Popup Switcher](#popup-switcher)
+    - [Popup Buffers (Popwin emulation)](#popup-buffers-popwin-emulation)
+        - [Which Buffers are Popup Buffers?](#which-buffers-are-popup-buffers)
+        - [Where is the Popup Window Displayed?](#where-is-the-popup-window-displayed)
+        - [Closing the Popup Window](#closing-the-popup-window)
+        - [Popup Windows For Different Purposes](#popup-windows-for-different-purposes)
 
 <!-- markdown-toc end -->
 
@@ -47,3 +52,29 @@ Golden Ratio adds some hooks that make [golden-ratio.el](https://github.com/roma
 
 ## Popup Switcher
 Command `M-x purpose-x-psw-switch-buffer-with-purpose` uses [popup-switcher](https://github.com/kostafey/popup-switcher) interface to switch to a buffer with the same purpose as the current buffer.
+
+## Popup Buffers (Popwin emulation)
+Command `purpose-x-popwin-setup` enables an extension that gives certain buffers a popup behavior, similar to Popwin package. To disable this extension, use command `purpose-x-popwin-unset`.
+
+### Which Buffers are Popup Buffers?
+Popup buffers are all the buffers that the 'popup purpose. The best way to give a buffer the 'popup purpose is to add a suitable entry to any of the variables `purpose-x-popwin-major-modes`, `purpose-x-popwin-buffer-names` and `purpose-x-popwin-buffer-name-regexps`, and call the function `purpose-x-popwin-update-conf`.
+
+### Where is the Popup Window Displayed?
+The location of the popup window is controlled by the variable `purpose-x-popwin-position`. The values `'left`, `'right`, `'top` and `'bottom` will cause the popup window to be displayed in the left, right, top or bottom side of the current frame. `purpose-x-popwin-position` can also be set to a display function - in this case, that function decides how to create the popup window.  
+
+When `purpose-x-popwin-position` is either `'left` or `'right`, the width of the popup window is determined by variable `purpose-x-popwin-width`. When `purpose-x-popwin-position` is either `'top` or `'bottom`, the height of the popup window is determined by `purpose-x-popwin-height`.
+
+### Closing the Popup Window
+Currenty, the popup window doesn't close itself automatically, as is done in Popwin. It has to be closed manually with the command `purpose-x-popwin-close-windows`. If you use `purpose-x-popwin-setup`, it is suggested that you bind `purpose-x-popwin-close-windows` to a convenient key.
+
+### Popup Windows For Different Purposes
+It is possible to set buffers of any purpose as popup buffers, with the function `purpose-x-popupify-purpose`. For example, the following code causes Purpose to treat buffers with `'terminal` or `'general` purpose as popup buffers:
+```elisp
+(purpose-x-popupify-purpose 'terminal #'purpose-display-at-bottom)
+(purpose-x-popupify-purpose 'general #'purpose-display-at-right)
+```
+Note that `'terminal` buffers and `'general` buffers will not use the same window! The `'terminal` buffers will open at the bottom, while the `'general` buffers will open at the right.
+
+Also note that these windows will not be closed by the command `purpose-xpopwin-close-windows`, although the command `winner-undo` can have the same effect in some circumstances.
+
+To remove the popup behavior, use the function `purpose-x-unpopupify-purpose`.
