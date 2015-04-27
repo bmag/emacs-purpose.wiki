@@ -9,26 +9,60 @@ you are encouraged to submit the solution as well.
 **Table of Contents**
 
 - [Helm](#helm)
+    - [Helm Prompts and Key Bindings](#helm-prompts-and-key-bindings)
+    - [Changing Where Helm Buffers are Displayed](#changing-where-helm-buffers-are-displayed)
 - [Hydra](#hydra)
 - [Magit](#magit)
 - [Neotree](#neotree)
 - [Popwin](#popwin)
 - [guide-key](#guide-key)
+- [Other Packages](#other-packages)
 
 <!-- markdown-toc end -->
 
 # Helm
 
-- **status: Basic Helm usage works OK with Purpose. No user config
-  needed. Improvement is desirable.**
+- **status: Purpose and Helm work well together.**
 
 [Helm](https://github.com/emacs-helm/helm) uses a popup window for showing candidates. To avoid interfering
 with how Helm opens that window, Purpose ignores buffers whose names
-start with "\\*helm" or "\\*Helm". This works well for the basic popup
-window. However, opening a help buffer while inside a helm session seems
-to display the help buffer in a wrong window. A full integration of
-Purpose and Helm requires good knowledge of both packages, and should
-happen in the future.
+start with "\\*helm" or "\\*Helm". This seems to work well.  
+If you encounter a problem with using Purpose and Helm together, please report it and we will find a solution.
+
+## Helm Prompts and Key Bindings
+
+If Helm is enabled, Purpose commands should use Helm for their prompts. If it doesn't, you can tell it use Helm by setting a variable:
+```elisp
+(setq purpose-preferred-prompt 'helm)
+```
+
+If you bound some keys to Helm commands, Purpose may override those bindings with its own commands. To restore your bindings, you can unbind the keys in Purpose's key map:
+```elisp
+(define-key purpose-mode-map (kbd "C-x b") nil)
+(define-key purpose-mode-map (kbd "C-x C-f") nil)
+```
+
+## Changing Where Helm Buffers are Displayed
+
+Since Purpose ignores Helm buffers, you can't use it to control the display of Helm buffers. To change how Helm buffers are displayed you can use Helm's variable `helm-display-function`. For example, to always display Helm buffers in the bottom of the screen, without hiding current windows:
+```elisp
+(defvar my-helm-window-height 0.3)
+
+(defun my-helm-display-buffer-at-bottom (buffer)
+  (let ((window (or (purpose-display-reuse-window-buffer buffer nil)
+                    (purpose-display-reuse-window-purpose buffer nil)
+                    (purpose-display-at-bottom buffer nil my-helm-window-height))))
+    (if window
+        (progn
+          (select-window window)
+          ;; don't know why, but it doesn't work without `switch-to-buffer'
+          (switch-to-buffer buffer t t))
+      ;; in case the above methods weren't successful, fallback to default
+      ;; helm display function
+      (funcall #'helm-default-display-buffer buffer))))
+
+(setq helm-display-function #'my-helm-display-buffer-at-bottom)
+```
 
 # Hydra
 
@@ -84,3 +118,8 @@ If you want to use Purpose and still get a popup behavior for certain buffers, y
 - **status: Pending approval of [pull request](https://github.com/m2ym/popwin-el/pull/121) (see [Popwin](#popwin))**
 
 [guide-key](https://github.com/kai2nenobu/guide-key) works well with Purpose, except for one issue. When guide-key's window is created, it removes the purpose-dedicated state of all windows except for the currently selected one. The reason for this is that guide-key uses the function `popwin:popup-buffer` from Popwin. Once this issue if fixed (see [Popwin](#popwin)), guide-key and Purpose will work together without any problems.
+
+# Other Packages
+
+If you have trouble using some package together with Purpose, please submit an issue describing the problem.  
+In some cases, adding entries to `purpose-action-function-ignore-buffer-names` could solve the problem (if so, please submit an issue anyway).
