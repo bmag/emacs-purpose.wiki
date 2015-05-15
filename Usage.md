@@ -20,23 +20,23 @@ The purpose of a buffer doesn't change - it is determined by the purpose configu
 The default purpose of buffer, if it couldn't be determined by the purpose configuration, is `'general`.
 
 ## Basic usage
-Purpose works as a global minor mode. Turn it on and off with `M-x purpose-mode`.  
+Purpose works as a global minor mode. Turn it on and off with <kbd>M-x purpose-mode</kbd>.  
 The main thing that Purpose does is keep your window layout the way you like it, even when you switch buffers.  
 Using Purpose has four aspects:  
 
 1. Setting your window layout  
-Open, close and resize windows however you like, so the window layout is comfortable. You can also save your window layout to a file (`M-x purpose-save-window-layuot`), or load a previously saved layout (`M-x purpose-load-window-layout`).  
+Open, close and resize windows however you like, so the window layout is comfortable. You can also save your window layout to a file (<kbd>M-x purpose-save-window-layuot</kbd>), or load a previously saved layout (<kbd>M-x purpose-load-window-layout</kbd>).  
 
 2. Switching buffers  
-Don't worry about it. You decide which buffer to open, Purpose opens it in the correct window. Purpose overrides the regular switching commands (`C-x b`, `C-x 4 b`, `C-x C-f`, etc.), so you don't have to learn new keybindings.  
+Don't worry about it. You decide which buffer to open, Purpose opens it in the correct window. Purpose overrides the regular switching commands (<kbd>C-x b</kbd>, <kbd>C-x 4 b</kbd>, <kbd>C-x C-f</kbd>, etc.), so you don't have to learn new keybindings.  
 But how Purpose knows where to your buffer? It checks the buffer's purpose, then looks for a window with the same purpose. If it can't find one, it will use another window or create a new one.  
 
 3. Dedicated windows  
-You can dedicate a window to its current buffer (`C-c , D`), which means that Purpose will not use it to display other buffers, even if they have the same purpose.  
-You can also dedicate a window to its current purpose (`C-c , d`), which means that Purpose will use it only for buffers with the same purpose.  
+You can dedicate a window to its current buffer (<kbd>C-c , D</kbd>), which means that Purpose will not use it to display other buffers, even if they have the same purpose.  
+You can also dedicate a window to its current purpose (<kbd>C-c , d</kbd>), which means that Purpose will use it only for buffers with the same purpose.  
 In short: the purpose of non-dedicated windows can change, the purpose of dedicated windows can't change.  
-If you want a window to retain its purpose, dedicate it with `C-c , d`.  
-By the way, `C-c , d` and `C-c , D` also undedicate dedicated windows.
+If you want a window to retain its purpose, dedicate it with <kbd>C-c , d</kbd>.  
+By the way, <kbd>C-c , d</kbd> and <kbd>C-c , D</kbd>` also undedicate dedicated windows.
 
 4. Configuration  
 Purpose comes with a default configuration. This configuration determines the purpose of each buffer. You can change this configuration. See [Purpose Configuration](https://github.com/bmag/emacs-purpose/wiki/Purpose-Configuration) for more.
