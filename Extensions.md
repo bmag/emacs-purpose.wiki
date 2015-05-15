@@ -28,7 +28,7 @@ Below is a list of those extensions. Note that some of these extensions have a p
 
 ## Code1
 Code1 provides a window layout for writing code. It's quite simple and has a prototype nature, and works best with Emacs 24.4 and newer.
-Set it up with `M-x purpose-x-code1-setup`:
+Set it up with <kbd>M-x purpose-x-code1-setup</kbd>:
 
 ![Code1](https://github.com/bmag/emacs-purpose/blob/master/images/code1.png)
 
@@ -37,21 +37,21 @@ Set it up with `M-x purpose-x-code1-setup`:
 - **Bottom left:** currently opened files. Uses IBuffer with `ibuffer-auto-mode` and a custom filter.
 - **Right:** list of Imenu entries of current file. Uses imenu-list.
 
-To close Code1, use `M-x purpose-x-code1-unset` - this cleans everything relevant, but doesn't change the layout.
+To close Code1, use <kbd>M-x purpose-x-code1-unset</kbd> - this cleans everything relevant, but doesn't change the layout.
 
 ## Magit
 Magit extension provides Purpose configurations for [Magit](https://github.com/magit/magit):
-- `M-x purpose-x-magit-single-on`: All Magit buffers have the same purpose - `'magit`
-- `M-x purpose-x-magit-multi-on`: Each Magit major mode has its own purpose - `'magit-status`, `'magit-diff` and so on
-- `M-x purpose-x-magit-off`: Remove Magit configuration
+- <kbd>M-x purpose-x-magit-single-on</kbd>: All Magit buffers have the same purpose - `'magit`
+- <kbd>M-x purpose-x-magit-multi-on</kbd>: Each Magit major mode has its own purpose - `'magit-status`, `'magit-diff` and so on
+- <kbd>M-x purpose-x-magit-off</kbd>: Remove Magit configuration
 
 The Magit configurations are pretty straight-forward. Suggestions for improvement are welcome.
 
 ## Golden Ratio
-Golden Ratio adds some hooks that make [golden-ratio.el](https://github.com/roman/golden-ratio.el) work with Purpose. Activate with `M-x purpose-x-golden-ratio-setup`, deactivate with `M-x purpose-x-golden-ratio-unset`.
+Golden Ratio adds some hooks that make [golden-ratio.el](https://github.com/roman/golden-ratio.el) work with Purpose. Activate with <kbd>M-x purpose-x-golden-ratio-setup</kbd>, deactivate with <kbd>M-x purpose-x-golden-ratio-unset</kbd>.
 
 ## Popup Switcher
-Command `M-x purpose-x-psw-switch-buffer-with-purpose` uses [popup-switcher](https://github.com/kostafey/popup-switcher) interface to switch to a buffer with the same purpose as the current buffer.
+Command <kbd>M-x purpose-x-psw-switch-buffer-with-purpose</kbd> uses [popup-switcher](https://github.com/kostafey/popup-switcher) interface to switch to a buffer with the same purpose as the current buffer.
 
 ## Popup Buffers (Popwin emulation)
 Command `purpose-x-popwin-setup` enables an extension that gives certain buffers a popup behavior, similar to Popwin package. To disable this extension, use command `purpose-x-popwin-unset`.
