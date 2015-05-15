@@ -11,20 +11,20 @@
 # Open files and switch buffers
 Key | Command | What it does
 --- | ------- | ------------
-`C-x b` | `purpose-friendly-switch-buffer` | Switch to a buffer, show it in a window determined by Purpose. This uses either IDO prompt, Helm prompt or vanilla prompt, depending on what's enabled.
-`C-u C-x b` | `switch-buffer-without-purpose` | Switch to a buffer without considering Purpose
-`C-u C-u C-x b` | `purpose-switch-buffer-with-purpose` | Like `C-x b`, but limit the buffer choice to buffers with the same purpose as the current buffer
-`C-x C-f` | `purpose-friendly-find-file` | Open a file, show it in a window determined by Purpose. This uses either IDO prompt, Helm prompt or vanilla prompt, depending on what's enabled.
-`C-u C-x C-f` | `find-file-without-purpose` | Open a file without considering Purpose
-- Replace `C-x` with `C-x 4` in any of the above to show the buffer in another window.
-- Replace `C-x` with `C-x 5` in any of the above to show the buffer in another frame.
-- `C-x j` (`quit-window`): Useful for closing a window that you meant to open temporarily (like `q` in Help windows)
+<kbd>C-x b</kbd> | `purpose-friendly-switch-buffer` | Switch to a buffer, show it in a window determined by Purpose. This uses either IDO prompt, Helm prompt or vanilla prompt, depending on what's enabled.
+<kbd>C-u C-x b</kbd> | `switch-buffer-without-purpose` | Switch to a buffer without considering Purpose
+<kbd>C-u C-u C-x b</kbd> | `purpose-switch-buffer-with-purpose` | Like <kbd>C-x b</kbd>, but limit the buffer choice to buffers with the same purpose as the current buffer
+<kbd>C-x C-f</kbd> | `purpose-friendly-find-file` | Open a file, show it in a window determined by Purpose. This uses either IDO prompt, Helm prompt or vanilla prompt, depending on what's enabled.
+<kbd>C-u C-x C-f</kbd> | `find-file-without-purpose` | Open a file without considering Purpose
+- Replace <kbd>C-x</kbd> with <kbd>C-x 4</kbd> in any of the above to show the buffer in another window.
+- Replace <kbd>C-x</kbd> with <kbd>C-x 5</kbd> in any of the above to show the buffer in another frame.
+- <kbd>C-x j</kbd> (`quit-window`): Useful for closing a window that you meant to open temporarily (like <kbd>q</kbd> in Help windows)
 
 # Window dedication
 Key | Command | What it does
 --- | ------- | ------------
-`C-c , d` | `purpose-toggle-window-purpose-dedicated` | Make the current window dedicated or not-dedicated to its current purpose. Purpose-dedicated windows have a "!" appended to their purpose in the mode-line.
-`C-c , D` | `purpose-toggle-window-buffer-dedicated` | Make the current window dedicated or not-dedicated to its current buffer. Displays a message saying if buffer-dedication was turned on or off.
+<kbd>C-c , d</kbd> | `purpose-toggle-window-purpose-dedicated` | Make the current window dedicated or not-dedicated to its current purpose. Purpose-dedicated windows have a "!" appended to their purpose in the mode-line.
+<kbd>C-c , D</kbd> | `purpose-toggle-window-buffer-dedicated` | Make the current window dedicated or not-dedicated to its current buffer. Displays a message saying if buffer-dedication was turned on or off.
 
 # Window and frame layout
 Key | Command | What it does
