@@ -17,11 +17,11 @@ To add, remove or resize windows, use regular Emacs commands (`split-window-belo
 ## Changing the purpose of a window
 You can forcefully change the purpose of a window with the following commands:
 - `purpose-set-window-purpose`: change the purpose of the current window. The window's buffer is changed accordingly.
-- `switch-buffer-without-purpose`: bound to `C-u C-x b`. Use this to switch a window's buffer while ignoring the current purpose of any window. `*-other-window` and `*-other-frame` variants also exist.
+- `switch-buffer-without-purpose`: bound to <kbd>C-u C-x b</kbd>. Use this to switch a window's buffer while ignoring the current purpose of any window. `*-other-window` and `*-other-frame` variants also exist.
 
 ## Deleting windows
 In addition to regular Emacs commands, you can use the following functions to delete windows:
-- `purpose-delete-non-dedicated-windows`: bound to `C-c , 1`. Deletes every window that is not purpose-dedicated or buffer-dedicated.
+- `purpose-delete-non-dedicated-windows`: bound to <kbd>C-c , 1</kbd>. Deletes every window that is not purpose-dedicated or buffer-dedicated.
 - `purpose-delete-window-at-bottom`: deletes the window at the bottom of the screen. Note that if a window doesn't span the entire width of the screen, it is not considered as the "bottom" window. This is because you may have more than one bottom window, and then the definition of "bottom" window becomes ambiguous and non-trivial. `*-top` `*-left` and `*-right` variants also exist.
 
 # Saving and loading window layouts
