@@ -14,6 +14,7 @@ Key | Command | What it does
 <kbd>C-x b</kbd> | `purpose-friendly-switch-buffer` | Switch to a buffer, show it in a window determined by Purpose. This uses either IDO prompt, Helm prompt or vanilla prompt, depending on what's enabled.
 <kbd>C-u C-x b</kbd> | `switch-buffer-without-purpose` | Switch to a buffer without considering Purpose
 <kbd>C-u C-u C-x b</kbd> | `purpose-switch-buffer-with-purpose` | Like <kbd>C-x b</kbd>, but limit the buffer choice to buffers with the same purpose as the current buffer
+None | `purpose-switch-buffer-with-some-purpose` | Select a purpose, then switch to a buffer that has that purpose.
 <kbd>C-x C-f</kbd> | `purpose-friendly-find-file` | Open a file, show it in a window determined by Purpose. This uses either IDO prompt, Helm prompt or vanilla prompt, depending on what's enabled.
 <kbd>C-u C-x C-f</kbd> | `find-file-without-purpose` | Open a file without considering Purpose
 - Replace <kbd>C-x</kbd> with <kbd>C-x 4</kbd> in any of the above to show the buffer in another window.
@@ -35,6 +36,12 @@ None | `purpose-reset-window-layout` | Reload the latest window layout that was 
 None | `purpose-save-frame-layout` | Save the current frame layout to file. The frame layout is a list of the window layouts of all live frames.
 None | `purpose-load-frame-layout` | Load a frame layout from file (closes existing frames and creates other frames according to the frame layout)
 None | `purpose-reset-frame-layout` | Reload the latest frame layout that was loaded
+<kbd>C-c , 1</kbd> | `purpose-delete-non-dedicated-windows` | Delete all windows that aren't dedicated
+None | `purpose-set-window-purpose` | Change the purpose of the current window. Window's buffer is changed accordingly.
+None | `purpose-delete-window-at-top` | Delete top-most window in frame. Note that if the window doesn't span the entire frame's width, it's not considered "top-most".
+None | `purpose-delete-window-at-bottom` | Delete bottom-most window in frame. Note that if the window doesn't span the entire frame's width, it's not considered "bottom-most".
+None | `purpose-delete-window-at-left` | Delete left-most window in frame. Note that if the window doesn't span the entire frame's width, it's not considered "left-most".
+None | `purpose-delete-window-at-right` | Delete right-most window in frame. Note that if the window doesn't span the entire frame's width, it's not considered "right-most".
 
 # Purpose configuration
 Key | Command | What it does
