@@ -1,5 +1,4 @@
 
-- *The original "Extensions" page was renamed to "Writing Extensions"*
 - *You may also want to look at [Writing Extensions](https://github.com/bmag/emacs-purpose/wiki/Writing-Extensions)*
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
@@ -15,6 +14,7 @@
         - [Where is the Popup Window Displayed?](#where-is-the-popup-window-displayed)
         - [Closing the Popup Window](#closing-the-popup-window)
         - [Popup Windows For Different Purposes](#popup-windows-for-different-purposes)
+    - [Perspective](#perspective)
 
 <!-- markdown-toc end -->
 
@@ -78,3 +78,20 @@ Note that `'terminal` buffers and `'general` buffers will not use the same windo
 Also note that these windows will not be closed by the command `purpose-xpopwin-close-windows`, although the command `winner-undo` can have the same effect in some circumstances.
 
 To remove the popup behavior, use the function `purpose-x-unpopupify-purpose`.
+
+
+## Perspective
+Perspective extension provides a way to associate purpose configurations with perspectives (see [perspective.el](https://github.com/nex3/perspective-el)). To activate this extension, use <kbd>M-x purpose-x-persp-setup</kbd>.  
+
+Each time the perspective is changed, the purpose configuration is changed according to the variable `purpose-x-persp-confs`. This variable maps between perspective names to `purpose-conf` objects.
+Internally, this extension calls `(purpose-set-extension-configuration :perspective <purpose-conf>)`.  
+For example, you may define a perspective called "python" where you want python files to have a distinct purpose:
+```elisp
+(require 'window-purpose-x)
+(puthash "python" (purpose-conf "python" :mode-purposes '((python-mode . py))) purpose-x-persp-confs)
+(purpose-x-persp-setup)
+```
+
+The perspective extension also provides three commands for switching buffers: `purpose-x-persp-switch-buffer`, `purpose-x-persp-switch-buffer-other-window`
+and `purpose-x-persp-switch-buffer-other-frame`. These commands let you switch to a buffer in the current perspective that has the same purpose as the
+current buffer.
