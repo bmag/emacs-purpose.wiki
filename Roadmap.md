@@ -7,4 +7,5 @@
 
 # [Future Milestones](https://github.com/bmag/emacs-purpose/milestones):
 - [1.4](https://github.com/bmag/emacs-purpose/milestones/1.4)
+- [1.5](https://github.com/bmag/emacs-purpose/milestones/1.5)
 - [issues that are not part of a milestone](https://github.com/bmag/emacs-purpose/issues?utf8=%E2%9C%93&q=is%3Aopen+no%3Amilestone)
