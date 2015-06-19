@@ -16,6 +16,7 @@ you are encouraged to submit the solution as well.
 - [Neotree](#neotree)
 - [Popwin](#popwin)
 - [guide-key](#guide-key)
+- [Perspective](#perspective)
 - [Other Packages](#other-packages)
 
 <!-- markdown-toc end -->
@@ -118,6 +119,17 @@ If you want to use Purpose and still get a popup behavior for certain buffers, y
 - **status: Pending approval of [pull request](https://github.com/m2ym/popwin-el/pull/121) (see [Popwin](#popwin))**
 
 [guide-key](https://github.com/kai2nenobu/guide-key) works well with Purpose, except for one issue. When guide-key's window is created, it removes the purpose-dedicated state of all windows except for the currently selected one. The reason for this is that guide-key uses the function `popwin:popup-buffer` from Popwin. Once this issue if fixed (see [Popwin](#popwin)), guide-key and Purpose will work together without any problems.
+
+# Perspective
+
+- **status: Purpose and Perspective work well together. No user config needed.**
+
+Purpose comes with an extension for associating different purpose configurations with different perspectives, which could enhance the experience for users of both Purpose and [Perspective](https://github.com/nex3/perspective-el). To activate:
+```elisp
+(require 'window-purpose-x)
+(purpose-x-persp-setup)
+```
+For more, see perspective [extension](https://github.com/bmag/emacs-purpose/wiki/Extensions#perspective). 
 
 # Other Packages
 
