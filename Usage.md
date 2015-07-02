@@ -3,6 +3,8 @@
 
 - [What is a "purpose"?](#what-is-a-purpose)
 - [Basic usage](#basic-usage)
+- [Creating Custom Commands](#creating-custom-commands)
+    - [Imitate purpose-find-file-overload](#imitate-purpose-find-file-overload)
 - [Combining with other Emacs features and packages](#combining-with-other-emacs-features-and-packages)
     - [winner-mode](#winner-mode)
     - [windmove](#windmove)
@@ -42,6 +44,60 @@ By the way, <kbd>C-c , d</kbd> and <kbd>C-c , D</kbd>` also undedicate dedicated
 Purpose comes with a default configuration. This configuration determines the purpose of each buffer. You can change this configuration. See [Purpose Configuration](https://github.com/bmag/emacs-purpose/wiki/Purpose-Configuration) for more.
 
 For a full list of keys and commands, see [Keys & Commands](https://github.com/bmag/emacs-purpose/wiki/Keys-&-Commands).
+
+## Creating Custom Commands
+Purpose ships with some macros to help you write your own purpose-related commands.
+
+- `without-purpose`: For code that needs Purpose to be disabled temporarily
+
+  Example: open `*Messages*` buffer in current window, even if the current window is purpose-dedicated
+  or if there is another window that matches `*Messages*` buffer's purpose:
+  ```elisp
+  (without-purpose (switch-to-buffer "*Messages*"))
+  ```
+
+- `without-purpose-command`: To run a command with Purpose temporarily disabled
+
+  Example: open window according to original `dired-find-file` rules:
+  ```elisp
+  (defalias 'dired-find-file-without-purpose
+    (without-purpose-command #'dired-find-file))
+  ```
+  Running <kbd>M-x dired-find-file-without-purpose</kbd> from Dired will usually open the file in
+  the same window instead of Dired buffer.
+
+- `define-purpose-prefix-overload`: Bind several commands to the same key, distinguish by prefix argument
+
+  Example: <kbd>C-.</kbd> to call `switch-to-buffer`, <kbd>C-u C-.</kbd> to call `find-file`, and
+  <kbd>C-u C-u C-.</kbd> to call `recentf-open-files`:
+  ```elisp
+  (define-purpose-prefix-overload open-stuff
+    '(switch-to-buffer find-file recentf-open-files))
+  
+  (global-set-key (kbd "C-.") #'open-stuff)
+  ```
+  <kbd>C-u 2 C-.</kbd> or <kbd>C-2 C-.</kbd> will work the same as <kbd>C-u C-u C-.</kbd>
+
+### Imitate purpose-find-file-overload
+Command `purpose-find-file-overload` lets you use <kbd>C-x C-f</kbd> to open a file,
+and use <kbd>C-u C-x C-f</kbd> to open a file with Purpose temporarily disabled.
+
+You can create your own commands with similar behavior. For example, <kbd>RET</kbd>
+in a Dired buffer normally calls `dired-find-file`, but what if sometimes you don't want
+Purpose to decide where to display the file? The following code snippet lets you
+invoke `dired-find-file` with Purpose disabled via <kbd>C-u RET</kbd>, while retaining
+regular `dired-find-file` at <kbd>RET</kbd>:
+
+```elisp
+(defalias 'dired-find-file-without-purpose
+  (without-purpose-command #'dired-find-file))
+
+(define-purpose-prefix-overload dired-find-file-overload
+  '(dired-find-file dired-find-file-without-purpose))
+
+(with-eval-after-load 'dired
+  (define-key dired-mode-map [remap dired-find-file] #'dired-find-file-overload))
+```
 
 ## Combining with other Emacs features and packages
 Here are several Emacs features and packages that might go well with Purpose.
