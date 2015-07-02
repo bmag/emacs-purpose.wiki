@@ -80,13 +80,13 @@ Purpose ships with some macros to help you write your own purpose-related comman
 
 ### Imitate purpose-find-file-overload
 Command `purpose-find-file-overload` lets you use <kbd>C-x C-f</kbd> to open a file,
-and use <kbd>C-u C-x C-f</kbd> to open a file with Purpose temporarily disabled.
+and use <kbd>C-u C-x C-f</kbd> to open a file with Purpose temporarily disabled. You can create
+your own commands with similar behavior.
 
-You can create your own commands with similar behavior. For example, <kbd>RET</kbd>
-in a Dired buffer normally calls `dired-find-file`, but what if sometimes you don't want
-Purpose to decide where to display the file? The following code snippet lets you
-invoke `dired-find-file` with Purpose disabled via <kbd>C-u RET</kbd>, while retaining
-regular `dired-find-file` at <kbd>RET</kbd>:
+For example, <kbd>RET</kbd> in a Dired buffer normally calls `dired-find-file`. But what 
+if sometimes you don't want Purpose to decide where to display the file? The following
+ code snippet lets you invoke `dired-find-file` with Purpose disabled via <kbd>C-u RET</kbd>,
+while retaining regular `dired-find-file` at <kbd>RET</kbd>:
 
 ```elisp
 (defalias 'dired-find-file-without-purpose
