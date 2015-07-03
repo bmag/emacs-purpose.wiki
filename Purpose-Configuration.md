@@ -4,9 +4,10 @@
 - [Layers](#layers)
     - [User Settings](#user-settings)
     - [Extensions Settings](#extensions-settings)
-        - [Example:](#example)
+        - [Example](#example)
     - [Default Settings](#default-settings)
     - [Default Purpose](#default-purpose)
+- [Handling Uniquify](#handling-uniquify)
 - [Some Technical Information](#some-technical-information)
     - [Types](#types)
     - [Getting a Buffer's Purpose](#getting-a-buffers-purpose)
@@ -79,6 +80,70 @@ These are the default settings, which have a lower priority than the user settin
 
 ## Default Purpose
 Variable `default-purpose` is the default purpose to use, when a buffer's purpose couldn't be determined by the configuration. This is a custom variable and can be changed through the `customize` interface. The default value for `default-purpose` is `'general`.
+
+---
+
+# Handling Uniquify
+Uniquify is a built-in Emacs feature that ensures different buffer names for buffers that are visiting
+different files with the same base file name. For example, if you opened two files named "foo.txt",
+you won't have two buffers with the name "foo.txt". One buffer may be named "foo.txt\<bar\>", while the
+other could be named "foo.txt\<baz\>". The exact style is described [in the Emacs manual](http://www.gnu.org/software/emacs/manual/html_node/emacs/Uniquify.html).
+
+If your purpose configuration depends on buffer names, a buffer's purpose might change when the buffer
+is uniquified. To overcome this difficulty, copy and use the functions `uniquified-rx-for-name` and
+`uniquified-rx-for-regexp` implemented below:
+```elisp
+(defun uniquified-rx-for-name (filename)
+  (cl-case uniquify-buffer-name-style
+    ;; "name" -> "dir/name"
+    (forward (concat "^\\(.*/\\)?" (regexp-quote filename) "$"))
+    ;;  "name" -> "name\\dir"
+    (reverse (concat "^" (regexp-quote filename) "\\(.*\\)?$"))
+    ;;  "name" -> "name|dir"
+    (post-forward (concat "^" (regexp-quote filename) "\\(|.*\\)?$"))
+    ;; "name" -> "name<dir>"
+    (post-forward-angle-brackets (concat "^" (regexp-quote filename) "\\(<.*>\\)?$"))
+    ;; "name" -> "name<number>"
+    (otherwise (concat "^" (regexp-quote filename) "\\(<.*>\\)?$"))))
+
+(defun uniquified-rx-for-regexp (name-regexp)
+  (let ((file-start ".*")
+        (file-end ".*"))
+    (when (string-prefix-p "^" name-regexp)
+      (setq file-start "")
+      (setq name-regexp (substring name-regexp 1)))
+    (when (and (string-suffix-p "$" name-regexp)
+               (not (string-suffix-p "\\$" name-regexp)))
+      (setq file-end "")
+      (setq name-regexp (substring name-regexp 0 -1)))
+    (cl-case uniquify-buffer-name-style
+      ;; "name" -> "^dir/.*name.*$"; "^name$" -> "^dir/name$"
+      (forward (concat "^\\(.*/\\)?" file-start name-regexp file-end "$"))
+      ;;  "name" -> "^.*name.*\\dir$"; "^name$" -> "^name\\dir$"
+      (reverse (concat "^" file-start name-regexp file-end "\\(.*\\)?$"))
+      ;;  "name" -> "^.*name.*|dir$"; "^name$" -> "^name|dir$"
+      (post-forward (concat "^" file-start name-regexp file-end "\\(|.*\\)?$"))
+      ;; "name" -> "^.*name.*<dir>$"; "^name$" -> "^name<dir>$"
+      (post-forward-angle-brackets (concat "^" file-start name-regexp file-end "\\(<.*>\\)?$"))
+      ;; "name" -> "^.*name.*<number>$"; "^name$" -> "^name<number>$"
+      (otherwise (concat "^" file-start name-regexp file-end "\\(<.*>\\)?$")))))
+```
+
+And this is how to use them:
+```elisp
+;;; neither of these will match "foo.txt<bar>" successfully
+(push '("foo.txt" . txt) purpose-user-name-purposes)
+(push '("\\.txt$" . txt) purpose-user-regexp-purposes)
+(purpose-compile-user-configuration)
+
+;;; fixed configuration using uniqufied regular expressions
+;; note `purpose-user-regexp-purposes' is used instead of `purpose-user-name-purposes'
+;; will match "foo.txt" and "foo.txt<bar>", but not "baz.txt<bar>"
+(push (cons (uniquified-rx-for-name "foo.txt") 'txt) purpose-user-regexp-purposes)
+;; will match "foo.txt", "foo.txt<bar>" and "baz.txt<bar>"
+(push (cons (uniquified-rx-for-regexp "\\.txt$") 'txt) purpose-user-regexp-purposes)
+(purpose-compile-user-configuration)
+```
 
 ---
 
