@@ -16,6 +16,7 @@ you are encouraged to submit the solution as well.
 - [Neotree](#neotree)
 - [Popwin](#popwin)
 - [guide-key](#guide-key)
+- [which-key](#which-key)
 - [Perspective](#perspective)
 - [Other Packages](#other-packages)
 
@@ -119,6 +120,11 @@ If you want to use Purpose and still get a popup behavior for certain buffers, y
 - **status: Pending approval of [pull request](https://github.com/m2ym/popwin-el/pull/121) (see [Popwin](#popwin))**
 
 [guide-key](https://github.com/kai2nenobu/guide-key) works well with Purpose, except for one issue. When guide-key's window is created, it removes the purpose-dedicated state of all windows except for the currently selected one. The reason for this is that guide-key uses the function `popwin:popup-buffer` from Popwin. Once this issue if fixed (see [Popwin](#popwin)), guide-key and Purpose will work together without any problems.
+
+# which-key
+- **status: Purpose and which-key work well together. No user config needed.**
+
+[which-key](https://github.com/justbur/emacs-which-key) uses a special window for showing available keys. To avoid window-managing conflicts between which-key and Purpose, Purpose doesn't try to control the display of which-key's buffer. This fix works well and is activated automatically by Purpose.
 
 # Perspective
 
