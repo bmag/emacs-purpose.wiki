@@ -110,3 +110,6 @@ Windmove lets you use *\<shift\> + \<arrow key\>* to switch between windows, whi
 
 ### golden-ratio
 [golden-ratio](https://github.com/roman/golden-ratio.el) is a package that automatically resizes windows according to the golden-ratio, so that the selected window is always more prominent than the other windows. If you use `purpose-x-golden-ratio-setup` from [window-purpose-x.el](https://github.com/bmag/emacs-purpose/blob/master/window-purpose-x.el) it actually works pretty well with Purpose.
+
+### Desktop Save Mode
+Desktop Save Mode is a built-in feature that persists your Emacs session across restarts. You can read about it [here](http://www.gnu.org/software/emacs/manual/html_node/emacs/Saving-Emacs-Sessions.html#Saving-Emacs-Sessions). When restoring a previous session, the purpose-dedication state of a window is also restored.
