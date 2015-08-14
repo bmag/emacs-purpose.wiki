@@ -147,3 +147,29 @@ If no 'terminal buffer exists, create a `shell' buffer and open it."
 ```
 It looks like this:
 ![](https://github.com/bmag/emacs-purpose/blob/master/images/terminal-at-bottom.png)
+
+## Using Temporary Display Rules
+The macros `purpose-with-temp-purposes`, `purpose-with-empty-purposes` and `purpose-with-additional-purposes`
+allow you to temporarily change the purpose configuration, while the macros `purpose-with-temp-display-action`,
+`purpose-with-temp-display-actions`, `purpose-with-additional-display-action` and
+`purpose-with-additional-display-actions` allow you to temporarily change the special action sequences.
+Combining these macros lets you run code with special display rules temporarily active for that code only.
+
+For example, let's say we want a command that opens `ibuffer` in a new frame. That is simple enough:
+```elisp
+(defun ibuffer-other-frame ()
+  (interactive)
+  (purpose-with-temp-purposes '(("*Ibuffer*" . IBUF)) nil nil
+    (purpose-with-temp-display-action '(IBUF purpose-display-pop-up-frame)
+      (ibuffer))))
+```
+Or we can use only `purpose-with-temp-display-action`:
+```elisp
+(defun ibuffer-other-frame ()
+  (interactive)
+  (purpose-with-temp-display-action
+      '((lambda (_purpose buffer _alist)
+          (string= (buffer-name buffer) "*Ibuffer*"))
+        purpose-display-pop-up-frame)
+    (ibuffer)))
+```
