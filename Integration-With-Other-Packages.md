@@ -28,7 +28,7 @@ you are encouraged to submit the solution as well.
 
 [Helm](https://github.com/emacs-helm/helm) uses a popup window for showing candidates. To avoid interfering
 with how Helm opens that window, Purpose ignores buffers whose names
-start with "\\*helm" or "\\*Helm". This seems to work well.  
+start with "\*helm" or "\*Helm". This seems to work well.  
 If you encounter a problem with using Purpose and Helm together, please report it and we will find a solution.
 
 ## Helm Prompts and Key Bindings
