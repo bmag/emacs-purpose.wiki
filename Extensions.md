@@ -1,7 +1,7 @@
 
 - *You may also want to look at [Writing Extensions](https://github.com/bmag/emacs-purpose/wiki/Writing-Extensions)*
 
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
 **Table of Contents**
 
 - [window-purpose-x](#window-purpose-x)
@@ -15,6 +15,7 @@
         - [Closing the Popup Window](#closing-the-popup-window)
         - [Popup Windows For Different Purposes](#popup-windows-for-different-purposes)
     - [Perspective](#perspective)
+    - [Kill Extension](#kill-extension)
 
 <!-- markdown-toc end -->
 
@@ -95,3 +96,23 @@ For example, you may define a perspective called "python" where you want python 
 The perspective extension also provides three commands for switching buffers: `purpose-x-persp-switch-buffer`, `purpose-x-persp-switch-buffer-other-window`
 and `purpose-x-persp-switch-buffer-other-frame`. These commands let you switch to a buffer in the current perspective that has the same purpose as the
 current buffer.
+
+## Kill Extension
+When killing a visible buffer, Emacs needs to decide which buffer should replace the killed buffer in the now vacant window (or windows).
+The Kill extension makes that decision purpose-aware. The extension works by overriding `replace-buffer-in-windows` with
+`purpose-x-replace-buffer-in-windows-1`.
+The new rules for handling the vacant window are as follows:
+- If the window is buffer-dedicated, delete the window.
+- If the window is purpose-dedicated, and there is another buffer with the same purpose, display that buffer in the window.
+- If the window is purpose-dedicated, but there are no other buffers with the same purpose, delete the window.
+- Otherwise, display any buffer in the window.
+
+However, the decision is also affected by the window and frame layout:
+- If the window can't be deleted (i.e. it's the only window in the only frame), display any buffer in the window.
+- If the window can be deleted, and it is the only window in its frame, delete the frame as well.
+
+To enable the Kill extension:
+```elisp
+(require 'window-purpose-x)
+(purpose-x-kill-setup)
+```
