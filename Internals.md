@@ -1,4 +1,4 @@
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
 **Table of Contents**
 
 - [Purpose detection](#purpose-detection)
@@ -10,6 +10,8 @@
         - [Display functions (level 1)](#display-functions-level-1)
         - [purpose--action-function and purpose-select-buffer (level 2)](#purpose--action-function-and-purpose-select-buffer-level-2)
             - [purpose--action-function](#purpose--action-function)
+                - [special action sequences](#special-action-sequences)
+                - [user action sequences](#user-action-sequences)
             - [purpose-select-buffer](#purpose-select-buffer)
         - [Selection functions (level 3)](#selection-functions-level-3)
 - [Overrides and advices](#overrides-and-advices)
@@ -92,6 +94,13 @@ The function `purpose--action-function` does the sophisticated job of coordinati
 The list of display functions that `purpose--action-function` is going to use is called the `action-sequence`. The possible action sequences are contained in variable `purpose-action-sequences`. If ALIST has a `action-order` entry, then the matching action sequence in `purpose-action-sequences` will be selected. For example, for action order `switch-to-buffer`, the action sequence `(purpose-display-reuse-window-buffer purpose-display-reuse-window-purpose purpose-display-maybe-same-window purpose-display-maybe-other-window purpose-display-maybe-other-frame purpose-display-maybe-pop-up-window purpose-display-maybe-pop-up-frame)` will be used. The default action order is stored in variable `purpose-default-action-sequence`.  
 
 If no display function in the action sequence was able to display the buffer, then a default action is performed. The default fallback action is chosen by the value of `purpose-display-fallback`. For value `pop-up-frame`, a new frame is created to display the buffer; for value `pop-up-window`, a new window is created; for value `nil`, `purpose--action-function` returns `nil` and Emacs' original display mechanism takes over.
+
+##### special action sequences
+Special action sequences are action sequences that are applied only to certain types of buffers and in certain circumstances. In `purpose--action-function`, if any special action sequences match the buffer to display, then Purpose will atempt to display the buffer using these sequences before trying the normal action sequence. The variable `purpose-special-action-sequences` contains all existing special action sequences, and can be customized by the user or by extensions. See `purpose-special-action-sequences` documentation for how to customize it.
+
+##### user action sequences
+*(in develop only, for now)*  
+If `display-buffer` receives a non-empty list as its `action` argument, then the display functions specified by the `action` argument are considered the "user action sequence". Purpose tries to display the buffer using the user action sequence, before trying the special action sequence and the normal action sequence. This way, the `action` argument for `pop-to-buffer` and `display-buffer` should behave same as in stock Emacs.
 
 #### purpose-select-buffer
 The function `purpose-select-buffer` displays a buffer by calling `display-buffer` (which calls `purpose--action-function`), and then selecting the window returned by `display-buffer` (which is the same window returned by one of the display functions).  
