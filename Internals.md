@@ -99,7 +99,6 @@ If no display function in the action sequence was able to display the buffer, th
 Special action sequences are action sequences that are applied only to certain types of buffers and in certain circumstances. In `purpose--action-function`, if any special action sequences match the buffer to display, then Purpose will atempt to display the buffer using these sequences before trying the normal action sequence. The variable `purpose-special-action-sequences` contains all existing special action sequences, and can be customized by the user or by extensions. See `purpose-special-action-sequences` documentation for how to customize it.
 
 ##### user action sequences
-*(in develop only, for now)*  
 If `display-buffer` receives a non-empty list as its `action` argument, then the display functions specified by the `action` argument are considered the "user action sequence". Purpose tries to display the buffer using the user action sequence, before trying the special action sequence and the normal action sequence. This way, the `action` argument for `pop-to-buffer` and `display-buffer` should behave same as in stock Emacs.
 
 #### purpose-select-buffer
