@@ -27,7 +27,7 @@ The main thing that Purpose does is keep your window layout the way you like it,
 Using Purpose has four aspects:  
 
 1. Setting your window layout  
-Open, close and resize windows however you like, so the window layout is comfortable. You can also save your window layout to a file (<kbd>M-x purpose-save-window-layuot</kbd>), or load a previously saved layout (<kbd>M-x purpose-load-window-layout</kbd>).  
+Open, close and resize windows however you like, so the window layout is comfortable. You can also save your window layout (<kbd>M-x purpose-save-window-layuot</kbd>), or load a previously saved layout (<kbd>M-x purpose-load-window-layout</kbd>).  
 
 2. Switching buffers  
 Don't worry about it. You decide which buffer to open, Purpose opens it in the correct window. Purpose overrides the regular switching commands (<kbd>C-x b</kbd>, <kbd>C-x 4 b</kbd>, <kbd>C-x C-f</kbd>, etc.), so you don't have to learn new keybindings.  
