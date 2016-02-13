@@ -32,9 +32,13 @@ Key | Command | What it does
 --- | ------- | ------------
 None | `purpose-save-window-layout` | Save the current window layout to file
 None | `purpose-load-window-layout` | Load a window layout from file (changes the layout of the current frame)
+None | `purpose-save-window-layout-file` | Save the current window layout to file, choose file directly
+None | `purpose-load-window-layout-file` | Load a window layout from file, choose file directly
 None | `purpose-reset-window-layout` | Reload the latest window layout that was loaded
 None | `purpose-save-frame-layout` | Save the current frame layout to file. The frame layout is a list of the window layouts of all live frames.
 None | `purpose-load-frame-layout` | Load a frame layout from file (closes existing frames and creates other frames according to the frame layout)
+None | `purpose-save-frame-layout-file` | Save the current frame layout to file, choose file directly
+None | `purpose-load-frame-layout-file` | Load a frame layout from file, choose file directly 
 None | `purpose-reset-frame-layout` | Reload the latest frame layout that was loaded
 <kbd>C-c , 1</kbd> | `purpose-delete-non-dedicated-windows` | Delete all windows that aren't dedicated
 None | `purpose-set-window-purpose` | Change the purpose of the current window. Window's buffer is changed accordingly.
