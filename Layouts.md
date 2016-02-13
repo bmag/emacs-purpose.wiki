@@ -30,6 +30,10 @@ When Purpose save a window layout, it saves the position, size, purpose and purp
 - `purpose-load-window-layout`: load from file a window layout and make it the layout of the current frame
 - `purpose-save-frame-layout`: save to file the window layouts of all frames
 - `purpose-load-frame-layout`: delete all frames, load a list of window layouts from file and make new frames accordingly
+- `purpose-save-window-layout-file`: same as `purpose-save-window-layout`, but you choose the file directly, instead of choosing a layout name. Usually `purpose-save-window-layout` is preferred.
+- `purpose-load-window-layout-file`: same as `purpose-save-window-layout`, but you choose the file directly. Usually `purpose-load-window-layout` is preferred.
+- `purpose-save-frame-layout-file`
+- `purpose-load-frame-layout-file`
 
 # Resetting window layout
 Purpose lets you reset the window layout to the previous layout you loaded.
