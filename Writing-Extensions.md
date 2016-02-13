@@ -32,7 +32,7 @@ And removing a configuration:
 ```
 
 ## Window/Frame Layout
-An extension can change the window or frame layout. For changing a window layout, call `purpose-load-window-layout` or `purpose-set-window-layout`, as shown below:
+An extension can change the window or frame layout. For changing a window layout, call `purpose-load-window-layout`, `purpose-load-window-layout-file` or `purpose-set-window-layout`, as shown below:
 ```elisp
 ;; a window layout with one main window (edit), two side windows on the left (dired, buffers),
 ;; and one side window on the right (ilist)
@@ -55,15 +55,15 @@ An extension can change the window or frame layout. For changing a window layout
 To generate a window layout for use in an extension, you should:  
 1. split, delete and resize windows until the frame looks the way you want it  
 2. use `purpose-toggle-window-purpose-dedicated` to make any window you want purpose-dedicated  
-3. use `purpose-save-window-layout` to save the window layout to a file  
+3. use `purpose-save-window-layout` or `purpose-save-window-layout-file` to save the window layout to a file  
 
 Additional options:
 - `purpose-reset-window-layout`: Reset the window layout to the most recently used layout.
 
 - `purpose-get-extra-window-params-function`: This variable should contain a function. Use it to
-save additional window properties when callilng `purpose-save-window-layout` and `purpose-get-window-layout`.
+save additional window properties when calling `purpose-save-window-layout`, `purpose-save-window-layout-file` or `purpose-get-window-layout`.
 
-- `purpose-set-window-properties-functions`: A hook for setting additional properties when `purpose-set-window-layout` and `purpose-load-window-layout` create a window. If you have a window that requires a special buffer, you can use this hook to create the needed buffer and show it in the window. You could also do other stuff, of course.
+- `purpose-set-window-properties-functions`: A hook for setting additional properties when `purpose-set-window-layout`, `purpose-load-window-layout-file` or `purpose-load-window-layout` create a window. If you have a window that requires a special buffer, you can use this hook to create the needed buffer and show it in the window. You could also do other stuff, of course.
 
 ### Frame Layout
 A frame layout is a list of window layouts. Frame layouts can be saved and loaded the same as window layouts. `purpose-load-frame-layout` is parallel to `purpose-load-window-layout`, `purpose-reset-frame-layout` is parallel to `purpose-reset-window-layout`, etc.
