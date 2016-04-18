@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
     - [Motivation and aim](#motivation-and-aim)
-- [Insallation and setup](#insallation-and-setup)
+- [Installation and setup](#installation-and-setup)
 - [Usage](#usage)
 - [Configuration](#configuration)
 - [Extensions](#extensions)
@@ -29,7 +29,7 @@ Purpose is not meant to be as extensive as E2WM. It has three main goals:
 
 3. hopefully, be a step towards IDE-like packages in the future (seriously)
 
-# Insallation and setup
+# Installation and setup
 Purpose is available at MELPA, so you should install it with Emacs' package manager.  
 To turn on Purpose manually, open Emacs and type the command `M-x purpose-mode`.  
 To turn on Purpose automatically when Emacs starts, add the following line to your init file:
