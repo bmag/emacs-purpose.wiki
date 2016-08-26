@@ -31,7 +31,7 @@ Open, close and resize windows however you like, so the window layout is comfort
 
 2. Switching buffers  
 Don't worry about it. You decide which buffer to open, Purpose opens it in the correct window. Purpose overrides the regular switching commands (<kbd>C-x b</kbd>, <kbd>C-x 4 b</kbd>, <kbd>C-x C-f</kbd>, etc.), so you don't have to learn new keybindings.  
-But how Purpose knows where to your buffer? It checks the buffer's purpose, then looks for a window with the same purpose. If it can't find one, it will use another window or create a new one.  
+But how Purpose knows where to put your buffer? It checks the buffer's purpose, then looks for a window with the same purpose. If it can't find one, it will use another window or create a new one.  
 
 3. Dedicated windows  
 You can dedicate a window to its current buffer (<kbd>C-c , D</kbd>), which means that Purpose will not use it to display other buffers, even if they have the same purpose.  
