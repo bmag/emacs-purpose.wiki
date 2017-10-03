@@ -102,13 +102,12 @@ Purpose overrides [Neotree](https://github.com/jaypei/emacs-neotree)'s `neo-glob
 
 # Popwin
 
-- **status: Pending approval of [pull request](https://github.com/m2ym/popwin-el/pull/121)**
-- **status: partially working with Purpose**
+- **status: partially working with Purpose, alternatives exist**
 
 Using Purpose and [Popwin](https://github.com/m2ym/popwin-el) together is a bit problematic, and has two aspects.
 
 First, Popwin replicates the window layout when it creates the popup window, but doesn't restore the purpose-dedication state of the windows. Also, Purpose advises `popwin:replicate-window-config` so Purpose is inactive while the function runs.  
-Until the PR is merged into Popwin, you can use [this fork](https://github.com/bmag/popwin-el) which works well with Purpose.
+There is a [PR for Popwin](https://github.com/m2ym/popwin-el/pull/121) to make it work well with Purpose. However, it was ignored for a long time and closed without an answer from the maintainer. You can use [this fork](https://github.com/bmag/popwin-el) instead, which contains the same changes and works well with Purpose.
 
 Second, both Purpose and Popwin change how `display-buffer` works. Purpose does it by setting the variable `display-buffer-overriding-action`, while Popwin sets `display-buffer-alist`. The result is that Popwin is not called for any buffer that is handled by Purpose. In this case, Popwin will only work for buffers that match `purpose-action-function-ignore-buffer-names` and for buffers that Purpose isn't able to display.  
 If you want to use Purpose and still get a popup behavior for certain buffers, you have two options:  
