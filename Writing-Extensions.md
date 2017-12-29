@@ -96,7 +96,7 @@ Purpose has several hooks, functions and options that can be used to modify its 
 
 - display functions: Purpose provides a number of display functions. These are the `purpose-display-*` functions, which have names like `purpose-display-reuse-purpose-window` and `purpose-display-maybe-pop-up-window`.  You can use these functions to build action sequences that suit your needs, and you can also use them in `purpose-special-action-sequences`.
 
-- `purpose-change-buffer`: this function is used by `purpose-display-*` functions to perform the actual display of a buffer in a window. If you define a display function, it should use `purpose-change-buffer`. In the time of writing, `purpose-change-buffer` just calls `window--display-buffer`, but it may change in the futurue.
+- `purpose-change-buffer`: this function is used by `purpose-display-*` functions to perform the actual display of a buffer in a window. If you define a display function, it should use `purpose-change-buffer`. In the time of writing, `purpose-change-buffer` just calls `window--display-buffer`, but it may change in the future.
 
 - `purpose-get-*-window`: these are functions for getting the window at top/bottom/left/right, which could come in handy for some extensions. Note that these functions are a bit naive - if `purpose-display-at-bottom` opens a window, then `purpose-display-at-right` opens a window, `purpose-get-bottom-window` will not find the bottom window because it doesn't consume all of the frame's width (the right window isn't above the bottom window).
 
