@@ -50,7 +50,7 @@ Since Purpose ignores Helm buffers, you can't use it to control the display of H
 ```elisp
 (defvar my-helm-window-height 0.3)
 
-(defun my-helm-display-buffer-at-bottom (buffer)
+(defun my-helm-display-buffer-at-bottom (buffer &optional _resume)
   (let ((window (or (purpose-display-reuse-window-buffer buffer nil)
                     (purpose-display-reuse-window-purpose buffer nil)
                     (purpose-display-at-bottom buffer nil my-helm-window-height))))
