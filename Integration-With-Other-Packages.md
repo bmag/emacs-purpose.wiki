@@ -33,11 +33,6 @@ If you encounter a problem with using Purpose and Helm together, please report i
 
 ## Helm Prompts and Key Bindings
 
-If Helm is enabled, Purpose commands should use Helm for their prompts. If it doesn't, you can tell it use Helm by setting a variable:
-```elisp
-(setq purpose-preferred-prompt 'helm)
-```
-
 If you bound some keys to Helm commands, Purpose may override those bindings with its own commands. To restore your bindings, you can unbind the keys in Purpose's key map:
 ```elisp
 (define-key purpose-mode-map (kbd "C-x b") nil)
