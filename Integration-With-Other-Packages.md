@@ -131,6 +131,24 @@ Purpose comes with an extension for associating different purpose configurations
 ```
 For more, see perspective [extension](https://github.com/bmag/emacs-purpose/wiki/Extensions#perspective). 
 
+# Consult
+
+Purpose can be conveniently integrated with `consult-buffer` by adding the following to `consult-buffer-sources`:
+
+```elisp
+(defvar consult--source-same-purpose
+  `(:name "Same Purpose"
+    :narrow   ?p
+    :category buffer
+    :face     consult-buffer
+    :history  buffer-name-history
+    :state    ,#'consult--buffer-state
+    :default  t
+    :items    ,#'(lambda ()
+                   (let ((purpose (purpose-buffer-purpose (current-buffer))))
+                     (mapcar #'buffer-name (purpose-buffers-with-purpose purpose))))))
+```
+
 # Other Packages
 
 If you have trouble using some package together with Purpose, please submit an issue describing the problem.  
